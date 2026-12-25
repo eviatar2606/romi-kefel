@@ -30,6 +30,40 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-o
 .mkTabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 12px}.mkT{background:var(--card);font-weight:800;padding:0 14px;font-size:16px}.mkT.on{background:var(--pink);color:#fff}
 .mkS{display:block;width:56px;height:56px;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}.mkS.none{background:#eee;color:#999;font-size:26px;line-height:48px}
 #cbPic .face{width:150px;height:150px;border-radius:50%;background:#ffe6f2}
+ #fxOv{position:fixed;inset:0;z-index:20;display:none;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#3a1f6e,#120a2a 70%)}
+#fxOv.on{display:block}.fxSky{position:absolute;inset:0}
+.fxStage{position:absolute;left:0;right:0;bottom:31%;display:flex;justify-content:center;align-items:flex-end;gap:2vw;height:44vh}
+.fxStage .av{height:100%;width:auto;max-width:42vw}.fxStage.grp .av{height:78%;max-width:23vw}
+.fxStage::after{content:"";position:absolute;left:10%;right:10%;bottom:-3vh;height:5vh;border-radius:50%;background:radial-gradient(ellipse,rgba(255,226,122,.55),transparent 70%)}
+.fxParts{position:absolute;inset:0;pointer-events:none}
+.fxParts i{position:absolute;font-style:normal;will-change:transform,opacity}
+.fxTxt{position:absolute;left:0;right:0;bottom:3vh;text-align:center;color:#fff;opacity:0;transition:opacity .6s;padding:0 16px}.fxTxt.on{opacity:1}
+.fxTxt h2{font-size:clamp(26px,5vw,44px);margin:0 0 6px;text-shadow:0 0 18px #ff7fb0}.fxTxt p{font-size:clamp(16px,2.6vw,22px);margin:0 auto 12px;max-width:640px}
+.curt{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#b0122f 0 22px,#8a0d24 22px 44px);z-index:3;display:none}
+.curt.l{left:0}.curt.r{right:0}#fxOv.grp .curt{display:block}#fxOv.grp .curt.l{animation:cl 1.6s .3s ease-in-out forwards}#fxOv.grp .curt.r{animation:cr 1.6s .3s ease-in-out forwards}
+@keyframes cl{to{transform:translateX(-100%)}}@keyframes cr{to{transform:translateX(100%)}}
+.spot{position:absolute;top:-10vh;width:30vw;height:120vh;background:linear-gradient(rgba(255,240,180,.35),transparent 80%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);display:none;mix-blend-mode:screen}
+#fxOv.grp .spot{display:block}.spot.s1{left:10vw;animation:sw1 3s ease-in-out infinite alternate}.spot.s2{right:10vw;animation:sw2 3s ease-in-out infinite alternate}
+@keyframes sw1{from{transform:rotate(-18deg)}to{transform:rotate(14deg)}}@keyframes sw2{from{transform:rotate(18deg)}to{transform:rotate(-14deg)}}
+.fIn-moon{animation:fMoon 2.6s cubic-bezier(.3,1.2,.5,1) both}@keyframes fMoon{0%{transform:translateY(-90vh) rotate(-20deg)}55%{transform:translateY(4vh) rotate(8deg)}70%{transform:translateY(0) rotate(0)}80%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.fIn-heart{animation:fHeart 2.4s ease-out both}@keyframes fHeart{0%{transform:scale(0);opacity:0}35%{transform:scale(0);opacity:0}55%{transform:scale(1.25);opacity:1}70%{transform:scale(.92)}82%{transform:scale(1.06)}100%{transform:scale(1)}}
+.fIn-flower{animation:fFlower 2.6s ease-out both;transform-origin:50% 100%}@keyframes fFlower{0%{transform:translateY(40vh) scaleY(.2);opacity:0}45%{transform:translateY(0) scaleY(1.15);opacity:1}60%{transform:scaleY(.92)}75%{transform:rotate(-6deg)}90%{transform:rotate(6deg)}100%{transform:none}}
+.bigHeart{position:absolute;left:50%;bottom:30%;width:34vh;height:34vh;margin-left:-17vh;animation:bh 1.4s ease-in forwards}
+@keyframes bh{0%{transform:scale(.2);opacity:0}40%{transform:scale(1);opacity:1}70%{transform:scale(1.05)}100%{transform:scale(2.2);opacity:0}}
+.clock{position:absolute;left:50%;bottom:24%;width:52vh;height:52vh;margin-left:-26vh;border:4px dashed rgba(95,199,155,.8);border-radius:50%;animation:spin 3s linear infinite;opacity:0;transition:opacity 1s}.clock.on{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dance0{animation:dz 1s ease-in-out infinite}.dance1{animation:dz 1s .25s ease-in-out infinite}.dance2{animation:dz 1s .5s ease-in-out infinite}.dance3{animation:dz 1s .75s ease-in-out infinite}
+@keyframes dz{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6vh) rotate(-6deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-2vh) rotate(6deg)}}
+.popIn{animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}@keyframes pop{0%{transform:scale(0) translateY(30vh)}100%{transform:none}}
+@keyframes fall{0%{transform:translateY(-10vh) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+@keyframes rise{0%{transform:translateY(0) scale(.5);opacity:0}15%{opacity:1}100%{transform:translateY(-110vh) translateX(var(--dx)) scale(1.2);opacity:0}}
+@keyframes burstP{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(360deg);opacity:0}}
+.mkShow{width:100%;margin:0 0 14px;font-size:20px;background:linear-gradient(90deg,#ffd23f,#ff7fb0);color:#2a1230}
+@media (prefers-reduced-motion: reduce){#fxOv *{animation-duration:.01s!important;animation-iteration-count:1!important}}
+.prize{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#fff6c8,#ffd6f0 55%,#d8ccff);border:4px solid #ffd23f;border-radius:24px;padding:12px;margin:0 0 16px;box-shadow:0 0 24px rgba(255,210,63,.5)}
+.prize h4{margin:0 0 4px;font-size:20px;color:#2a1230}.prize p{margin:0 0 6px;color:#4a2a55}.przPic{flex:0 0 130px}.przPic .av{width:130px}
+.req{list-style:none;padding:0;margin:0 0 8px;color:#4a2a55;font-weight:700}.req li.ok{color:#15803d}
+#przBuy[disabled]{opacity:.6}
 </style>
 </head>
 <body>
@@ -398,6 +432,9 @@ h3{font-size:24px;margin:26px 0 4px}
     </div>
   </div>
 </div>
+<div id="fxOv" aria-live="polite"><div class="fxSky" id="fxSky"></div><div class="curt l"></div><div class="curt r"></div>
+  <div class="spot s1"></div><div class="spot s2"></div><div class="fxStage" id="fxStage"></div><div class="fxParts" id="fxParts"></div>
+  <div class="fxTxt" id="fxTxt"><h2 id="fxT"></h2><p id="fxP"></p><button class="big" id="fxGo" type="button"></button></div></div>
 <div class="ov" id="puffOv" style="z-index:12">
   <div class="ovc">
     <div class="duo" id="puffDuo"></div>
@@ -456,6 +493,7 @@ const MK=[
  {cat:'stick',t:'מדבקות פנים',ic:'⭐',items:[['none','בלי',0],['t-star','כוכב',15,'#ffd23f'],['t-heart','לב',15,'#ff4f8a'],['t-glit','נצנצים',25,'#ffe27a'],['t-rainbow','קשת',35,'rb']]}];
 const mkOf=(c,id)=>MK.find(x=>x.cat===c).items.find(x=>x[0]===id);
 const HAIRST={'h-bun':'bun','h-twin':'twin','h-pony':'pony','h-bob':'bob','h-long':'long','h-braids':'braids','h-curly':'curly'};
+const WINGS='<defs><radialGradient id="rbGa"><stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient><linearGradient id="rbGw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffd6f0"/><stop offset=".7" stop-color="#c9b6ff"/><stop offset="1" stop-color="#8fd8ff"/></linearGradient></defs><circle cx="100" cy="150" r="98" fill="url(#rbGa)"/>'+[1,-1].map(d=>`<g transform="translate(${d<0?200:0} 0) scale(${d} 1)" opacity=".95"><path d="M84 198C52 150 10 118 4 146c-5 24 20 44 46 50-26 4-44 22-34 36 10 14 40 2 62-20z" fill="url(#rbGw)" stroke="#fff" stroke-width="2.5"/><path d="M80 196C56 166 30 150 20 156M74 200C50 196 34 200 28 210M76 204C58 214 46 226 44 234" stroke="#ffffff" stroke-width="2" fill="none" opacity=".8"/><circle cx="22" cy="140" r="2.5" fill="#fff"/><circle cx="12" cy="176" r="2" fill="#ffe27a"/><circle cx="30" cy="226" r="2" fill="#fff"/></g>`).join('');
 let RBN=0;const RBD='<defs><linearGradient id="rbG" x1="0" x2="1"><stop offset="0" stop-color="#ff5a8a"/><stop offset=".33" stop-color="#ffd23f"/><stop offset=".66" stop-color="#5fd3ff"/><stop offset="1" stop-color="#a066ff"/></linearGradient></defs>';
 function mkCol(c,id){const it=mkOf(c,id);return it&&it[3]?(it[3]==='rb'?'url(#rbG)':it[3]):null}
 function mkShadow(M){const c=mkCol('shadow',M.shadow);if(!c)return '';return `<ellipse cx="80" cy="99" rx="13" ry="7.5" fill="${c}" opacity=".8"/><ellipse cx="120" cy="99" rx="13" ry="7.5" fill="${c}" opacity=".8"/>`+(M.shadow==='s-gold'?'<circle cx="74" cy="96" r="1.3" fill="#fff"/><circle cx="126" cy="96" r="1.3" fill="#fff"/>':'')}
@@ -494,7 +532,7 @@ function romi(L,F){
   L=L||S.look;const me=!F;F=F||Object.assign({},ROMI,BASES[L.base]||{},{style:HAIRST[L.hair]||'bun'});const M=me&&L.mk||{};const [sw,pn]=TOPS[L.top]||TOPS.cream,HC=F.hair,SK=F.skin,EA=F.ear,NK=F.neck,ST=F.style;
   const gid='rbG'+(++RBN);
   return (`<svg class="av" viewBox="0 0 200 250" role="img" aria-label="${F.n}">
-${RBD}<ellipse cx="100" cy="243" rx="62" ry="7" fill="rgba(0,0,0,.18)"/>
+${RBD}<ellipse cx="100" cy="243" rx="62" ry="7" fill="rgba(0,0,0,.18)"/>${L.prize==='wings'&&me?WINGS:''}
 ${ST==='curly'?[[46,100],[42,124],[44,150],[52,174],[154,100],[158,124],[156,150],[148,174],[60,190],[140,190]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="15" fill="${HC}"/>`).join(''):''}
 ${ST==='bob'?`<path d="M46 96c-6 34-4 56 8 66h92c12-10 14-32 8-66z" fill="${HC}"/>`:''}
 ${ST==='long'?`<path d="M46 96c-10 50-4 100 10 120h88c14-20 20-70 10-120z" fill="${HC}"/>`:''}
@@ -935,7 +973,9 @@ function checkUnlocks(){const p=prog(),out=[];
   FR.forEach(f=>{if(!S.fr.includes(f.id)&&frReady(f,p)){S.fr.push(f.id);if(!buddy())S.buddy=f.id;out.push(f.id)}});
   save();return out}
 function showUnlocks(list){unQ=list.slice();nextUnlock()}
-function nextUnlock(){const id=unQ.shift();if(!id){$('puffOv').classList.remove('on');return}
+function nextUnlock(){const id=unQ.shift();if(!id){$('puffOv').classList.remove('on');
+    if(FR.every(f=>S.fr.includes(f.id))&&!S.showSeen){S.showSeen=1;save();groupShow()}return}
+  if(id!=='puff'){$('puffOv').classList.remove('on');return friendShow(FR.find(x=>x.id===id),nextUnlock)}
   if(id==='puff'){$('puffDuo').innerHTML=romi()+puffSvg();$('unT').textContent='פאף הצטרפה!';
     $('unP').textContent='רומי, ניצחת שלושה שלבים – ופאף באה לעזור! מעכשיו, בכל תשובה נכונה פאף רצה לתפוס את הצללית. ככל שתעני מהר יותר, פאף תקפוץ גבוה יותר!';
     $('unS').textContent='אפשר לבחור בחדר של רומי אם פאף צדה או קרני האור.';$('puffGo').textContent='יאללה, פאף!';sBark();setTimeout(sBark,250)}
@@ -965,6 +1005,48 @@ function grid(){
   $('grid').innerHTML=h;show('gridV');
 }
 
+/* ---------- unlock shows ---------- */
+const FXT={eve:{k:'moon',p:['★','✦','☾'],c:['#ffe27a','#c9b6ff','#fff']},amor:{k:'heart',p:['❤','💗','💖'],c:['#ff4f8a','#ff8fc4','#5fc79b']},talia:{k:'flower',p:['🌸','✿','✦','🌼'],c:['#ff9ecb','#ffd23f','#fff']}};
+let fxT=[];function fxClear(){fxT.forEach(clearTimeout);fxT=[];$('fxParts').innerHTML='';$('fxSky').innerHTML='';$('fxTxt').classList.remove('on')}
+const at=(ms,f)=>fxT.push(setTimeout(f,ms));const rr=(a,b)=>a+Math.random()*(b-a);
+function part(ch,col,css,size){const i=document.createElement('i');i.textContent=ch;i.style.cssText=`color:${col};font-size:${size||rr(18,40)}px;`+css;$('fxParts').appendChild(i);setTimeout(()=>i.remove(),6000)}
+function fxRain(t,n,dur){for(let k=0;k<n;k++)part(t.p[k%t.p.length],t.c[k%t.c.length],`left:${rr(0,100)}vw;top:-5vh;animation:fall ${rr(2.5,4.5)}s ${rr(0,dur||2)}s linear both`)}
+function fxRise(t,n,dur){for(let k=0;k<n;k++)part(t.p[k%t.p.length],t.c[k%t.c.length],`left:${rr(20,80)}vw;bottom:10vh;--dx:${rr(-30,30)}vw;animation:rise ${rr(2.5,4)}s ${rr(0,dur||2)}s ease-out both`)}
+function fxBurst(t,n,x,y){for(let k=0;k<n;k++){const a=rr(0,6.28),d=rr(20,45);part(t.p[k%t.p.length],t.c[k%t.c.length],`left:${x}vw;top:${y}vh;--dx:${Math.cos(a)*d}vw;--dy:${Math.sin(a)*d}vh;animation:burstP ${rr(1,1.8)}s ease-out both`)}}
+function fxStars(){$('fxSky').innerHTML=Array.from({length:40},()=>`<i style="position:absolute;left:${rr(0,100)}%;top:${rr(0,70)}%;width:3px;height:3px;border-radius:50%;background:#fff;opacity:${rr(.3,.9)}"></i>`).join('')}
+function friendShow(f,done){fxClear();S.fxSeen=S.fxSeen||[];if(!S.fxSeen.includes(f.id)){S.fxSeen.push(f.id);save()}const t=FXT[f.id]||FXT.eve,o=$('fxOv');o.className='on';fxStars();
+  const st=$('fxStage');st.className='fxStage';
+  if(t.k==='heart'){st.innerHTML=`<svg class="bigHeart" viewBox="0 0 100 90"><path d="M50 88C18 66 2 48 2 28 2 12 14 2 28 2c10 0 17 5 22 13C55 7 62 2 72 2c14 0 26 10 26 26 0 20-16 38-48 60z" fill="#ff4f8a"/></svg><div class="clock" id="clk"></div>`+frSvg(f)}
+  else st.innerHTML=frSvg(f);
+  const av=st.querySelector('.av');av.classList.add('fIn-'+t.k);
+  if(t.k==='moon'){fxRain(t,46,2.2);tone([1047,1319,1568,2093],.16,'sine');at(1500,()=>tone([784,988,1175,1568],.12))}
+  if(t.k==='heart'){tone([392,523],.12);at(900,()=>{fxBurst(t,40,50,55);tone([659,784,1047,1319],.11)});at(1000,()=>{const c=$('clk');if(c)c.classList.add('on')});at(1300,()=>fxRise(t,24,1.5))}
+  if(t.k==='flower'){at(300,()=>fxRise(t,40,2));tone([523,587,659,784,880],.1);at(1300,()=>{fxBurst({p:['✦','+5'],c:['#ffd23f','#fff']},18,50,45);tone([1319,1568,2093],.1)})}
+  $('fxT').textContent=f.n+' הצטרפה לחבורת האור!';$('fxP').textContent='הכוח המיוחד של '+f.n+': '+f.pd+'. בחדר של רומי בוחרים מי מצטרפת לקרב.';
+  $('fxGo').textContent='יאללה, '+f.n+'!';$('fxGo').onclick=()=>{fxClear();o.className='';done&&done()};
+  at(2300,()=>{$('fxTxt').classList.add('on');speak($('fxT').textContent)})}
+const PRIZE=300;
+function prizeShow(){fxClear();const o=$('fxOv');o.className='on';fxStars();const st=$('fxStage');st.className='fxStage';st.innerHTML=romi();
+  st.querySelector('.av').classList.add('fIn-flower');tone([523,659,784,1047,1319,1568,2093],.12);
+  at(600,()=>fxBurst({p:['✦','★','✨'],c:['#ffe27a','#fff','#c9b6ff','#8fd8ff']},50,50,40));at(1200,()=>{fxRain({p:['★','✦','🪶'],c:['#ffe27a','#fff','#ffd6f0']},50,2.5);confetti()});
+  $('fxT').textContent='רומי קיבלה את כנפי האור! 🏆';$('fxP').textContent='שלושה ימים ברצף ו־'+PRIZE+' ניצוצות – זה הפרס של אלופות אמיתיות!';$('fxGo').textContent='אני עפה!';
+  $('fxGo').onclick=()=>{fxClear();o.className='';shop('כנפי האור שלך! אפשר להוריד ולהלביש אותן מתי שרוצים.')};at(2200,()=>{$('fxTxt').classList.add('on');speak($('fxT').textContent)})}
+function surprise(list){fxClear();const o=$('fxOv');o.className='on';fxStars();$('fxStage').className='fxStage';
+  $('fxStage').innerHTML=romi();$('fxStage').querySelector('.av').classList.add('dance0');
+  $('fxT').textContent='רומי, יש לך הפתעה! 🎁';$('fxP').textContent='מישהי מחבורת האור רוצה להגיד לך שלום…';$('fxGo').textContent='לראות את ההפתעה!';
+  $('fxGo').onclick=()=>{fxClear();o.className='';if(list.length)showUnlocks(list);else{S.showSeen=1;save();groupShow()}};$('fxTxt').classList.add('on')}
+function groupShow(done){fxClear();const o=$('fxOv');o.className='on grp';fxStars();const st=$('fxStage');st.className='fxStage grp';
+  const fr=FR.map(f=>frSvg(f));st.innerHTML=fr[0]+romi()+fr[1]+fr[2];
+  const avs=[...st.querySelectorAll('.av')];avs.forEach(a=>a.style.opacity=0);
+  const mel=[[523,.18],[659,.18],[784,.18],[1047,.3],[880,.18],[1047,.18],[1319,.4]];
+  at(1500,()=>{[1,0,2,3].forEach((k,j)=>at(j*350,()=>{avs[k].style.opacity=1;avs[k].classList.add('popIn');tone([660+j*120,880+j*120],.08)}))});
+  at(3100,()=>{avs.forEach((a,k)=>{a.classList.remove('popIn');a.classList.add('dance'+k)});let t0=0;mel.forEach(([f,d])=>{at(t0*1000,()=>tone([f],d));t0+=d+.04});
+    fxRain({p:['★','❤','🌸','✦'],c:['#ffe27a','#ff4f8a','#ff9ecb','#a98bff','#5fc79b']},70,4);confetti()});
+  at(5200,()=>{fxBurst({p:['✦','★'],c:['#ffd23f','#fff','#ff7fb0']},40,50,40);confetti()});
+  $('fxT').textContent='חבורת האור במלואה! 🎤';$('fxP').textContent='רומי, איב, אמור וטליה – הופעה מיוחדת! ביחד אף צללית לא תעמוד בפניכן.';
+  $('fxGo').textContent='איזה כיף!';$('fxGo').onclick=()=>{fxClear();o.className='';done&&done()};
+  at(4200,()=>{$('fxTxt').classList.add('on');speak('חבורת האור במלואה! הופעה מיוחדת!')})}
+
 /* ---------- shop ---------- */
 function shop(msg){
   hdr();const bs=buddy();$('avShop').innerHTML=S.puff||bs?'<div class="duo">'+romi()+(bs?frSvg(bs):'')+(S.puff?puffSvg():'')+'</div>':romi();
@@ -977,13 +1059,23 @@ function shop(msg){
     const p=prog(),w=weak(),gate=!has&&p[f.need[0]]>=f.need[1]&&!w.ok;
     return `<button type="button" class="it${on?' wear':''}" data-fr="${f.id}" ${has?'':'disabled'}>${frSvg(f)}<b>${f.n}</b><small>${!has?(gate?'כמעט! צריך עוד כוכבים':'נפתחת '+need):on?'בקרב עכשיו':'להצטרף לקרב'}</small><p>${gate?fixTxt(w,f):f.pd}</p></button>`}).join('')+'</div>'+fixBtns();
   const mkB=`<button type="button" class="big mkGo" id="mkGo">💄 פינת האיפור <small>מאפרים את רומי מקרוב</small></button>`;
-  $('shopList').innerHTML=mkB+atk+frs+SHOP.map(c=>`<h4>${c.t}</h4><div class="items">`+c.items.map(([id,name,price])=>{
+  const sk=streak(),hasP=S.own.includes('p-wings'),pOk=sk>=3,pRich=S.sp>=PRIZE;
+  const prz=`<div class="prize"><div class="przPic">${romi(Object.assign({},S.look,{prize:'wings'}))}</div><div><h4>🏆 הפרס הגדול: כנפי האור</h4>
+    <p>כנפיים זוהרות והילה של אור – רק לגיבורות אמיתיות!</p>
+    ${hasP?`<button type="button" class="big" id="przWear">${S.look.prize==='wings'?'להוריד את הכנפיים':'ללבוש את הכנפיים ✨'}</button>`:
+    `<ul class="req"><li class="${pRich?'ok':''}">${pRich?'✅':'⬜'} ${PRIZE} ניצוצות (יש לך ${S.sp})</li><li class="${pOk?'ok':''}">${pOk?'✅':'⬜'} 3 ימים ברצף (עכשיו: ${sk})</li></ul>
+    <button type="button" class="big" id="przBuy" ${pOk&&pRich?'':'disabled'}>${pOk&&pRich?'לקנות את כנפי האור!':'עוד לא… ממשיכים לשחק!'}</button>`}</div></div>`;
+  const showB=FR.every(f=>S.fr.includes(f.id))?`<button type="button" class="big mkShow" id="showGo">🎤 לראות שוב את ההופעה של חבורת האור</button>`:'';
+  $('shopList').innerHTML=mkB+prz+atk+frs+showB+SHOP.map(c=>`<h4>${c.t}</h4><div class="items">`+c.items.map(([id,name,price])=>{
     const own=S.own.includes(id+''),wear=S.look[c.cat]===id,L=Object.assign({},S.look,{[c.cat]:id});
     const pic=c.cat==='bg'?`<div class="sw" style="background:${BGC[id]}"></div>`:romi(L);
     return `<button type="button" class="it${wear?' wear':''}" data-c="${c.cat}" data-id="${id}" ${!own&&price>S.sp?'disabled':''}>${pic}<b>${name}</b><small>${wear?'לבוש עכשיו':own?'ללבוש':'✦ '+price}</small></button>`}).join('')+'</div>').join('');
   if(!$('shopV').classList.contains('on'))show('shopV');
 }
-$('shopList').addEventListener('click',e=>{if(e.target.closest('#mkGo'))return makeup();const g=e.target.closest('[data-go]');if(g)return start(+g.dataset.go);const b=e.target.closest('.it');if(!b||b.disabled)return;
+$('shopList').addEventListener('click',e=>{if(e.target.closest('#mkGo'))return makeup();
+  if(e.target.closest('#przWear')){S.look.prize=S.look.prize==='wings'?'none':'wings';save();return shop(S.look.prize==='wings'?'כנפי האור – וואו!':'הכנפיים מחכות בארון.')}
+  if(e.target.closest('#przBuy')){if(streak()<3||S.sp<PRIZE)return;pend={prize:1,id:'p-wings',it:['p-wings','כנפי האור',PRIZE]};
+    $('cbPic').innerHTML=romi(Object.assign({},S.look,{prize:'wings'}));$('cbT').textContent='לקנות את כנפי האור?';$('cbP').textContent='זה הפרס הגדול! הוא עולה '+PRIZE+' ניצוצות. יישארו לך '+(S.sp-PRIZE)+'.';$('cb').classList.add('on');return}if(e.target.closest('#showGo'))return groupShow();const g=e.target.closest('[data-go]');if(g)return start(+g.dataset.go);const b=e.target.closest('.it');if(!b||b.disabled)return;
   if(b.dataset.fr){S.buddy=b.dataset.fr;save();const f=FR.find(x=>x.id===S.buddy);sWin();shop(f.n+' מצטרפת לקרב! '+f.pd+'.');return}
   if(b.dataset.att){S.att=b.dataset.att;save();if(S.att==='puff')sBark();shop(S.att==='puff'?'פאף מוכנה לצוד! הב הב!':'קרני האור מוכנות!');return}
   const c=b.dataset.c,id=b.dataset.id,it=SHOP.find(x=>x.cat===c).items.find(x=>x[0]===id);
@@ -996,6 +1088,7 @@ function askBuy(c,id,it){pend={c,id,it};const L=Object.assign({},S.look,{[c]:id}
   $('cbT').textContent='לקנות '+it[1]+'?';$('cbP').textContent='זה עולה '+it[2]+' ניצוצות. יישארו לך '+(S.sp-it[2])+'.';$('cb').classList.add('on')}
 $('cbNo').onclick=()=>{pend=null;$('cb').classList.remove('on')};
 $('cbYes').onclick=()=>{const p=pend;$('cb').classList.remove('on');pend=null;if(!p||S.sp<p.it[2])return;
+  if(p.prize){S.sp-=PRIZE;S.own.push('p-wings');S.look.prize='wings';save();return prizeShow()}
   if(p.mk){S.sp-=p.it[2];S.own.push(p.id);S.look.mk[p.c]=p.id;save();sWin();return makeup('חדש! '+p.it[1]+' – איזה יופי!')}
   S.sp-=p.it[2];S.own.push(p.id);S.look[p.c]=p.id;save();sWin();shop('חדש! '+p.it[1]+' – זה נראה עלייך מהמם, רומי!')};
 
@@ -1099,7 +1192,8 @@ document.addEventListener('keydown',e=>{if(!$('intro').classList.contains('on'))
   if(e.key==='ArrowLeft')goCard(ci+1);else if(e.key==='ArrowRight')goCard(ci-1);else if(e.key==='Escape')closeIntro();else if(e.key==='Enter')$('iNext').click()});
 
 /* ---------- boot ---------- */
-function boot(d){if(TEST)d={};load(d);home();if(!S.intro)intro();else{const n=checkUnlocks();if(n.length){home();showUnlocks(n)}}var H=(window.claude&&window.claude.hot)||null;if(H&&H.snapshot)H.snapshot(function(){return S})}
+function boot(d){if(TEST)d={};load(d);home();if(!S.intro)intro();else{const n=checkUnlocks(),seen=S.fxSeen||[],un=S.fr.filter(id=>!seen.includes(id)&&!n.includes(id));
+    const all=n.concat(un);if(all.length){home();if(un.length)surprise(all);else showUnlocks(all)}else if(FR.every(f=>S.fr.includes(f.id))&&!S.showSeen)surprise([])}var H=(window.claude&&window.claude.hot)||null;if(H&&H.snapshot)H.snapshot(function(){return S})}
 (function(){var H=(window.claude&&window.claude.hot)||null;if(H&&H.ready)H.ready(boot);else boot((H&&H.data)||{})})();
 })();
 </script>
