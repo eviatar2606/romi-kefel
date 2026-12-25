@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ילדי יוסף – גיא</title>
+<meta name="claude:search" content="משחק אותיות ומילים בעברית לילדים בגן חובה, עם הקראה בקול. הילד מזהה אותיות, צליל פותח של מילה, מתאים מילה לתמונה ובוחר מילה ששמע, ובכל אות שהוא שולט בה בוקע יצור חמוד שנלחם לצידו מול רובוט שובב. עיצוב חלל כחול וזהב.">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#12235a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e8f1ff,#0b1533);--ink:light-dark(#10204a,#eef4ff);--card:light-dark(#fff,#16264f);--soft:light-dark(#cfe0ff,#24396e);--deep:#12235a;--gold:#ffc83d;--sky:#5fb8ff;--mute:light-dark(#4f6290,#a9bbe6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:48px;border-radius:18px}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#fff;padding:10px max(4vw,16px);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header a{color:#fff;text-decoration:none;font-weight:700;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 14px}
+header h1{margin:0;font-size:clamp(24px,5vw,36px);font-weight:800;flex:1;line-height:1.05}
+.pill{background:var(--gold);color:#10204a;font-weight:800;padding:6px 12px;border-radius:99px}
+.test{background:#ff7a59;color:#fff;text-align:center;font-weight:700;padding:6px;display:none}
+main{max-width:1000px;margin:0 auto;padding:18px max(3vw,16px) 40px}
+.view{display:none}.view.on{display:block}
+.big{background:var(--gold);color:#10204a;font-weight:800;font-size:22px;padding:12px 28px;box-shadow:0 6px 0 #c9941a}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #c9941a}
+.ghost{background:var(--soft);font-weight:700;padding:10px 20px}
+.cr{display:block;width:100%}
+</style>
+<header>
+  <a href="index.html" id="homeLink">→ ילדי יוסף</a>
+  <h1>היצורים של גיא</h1>
+  <span class="pill" id="starTot">★ 0</span>
+</header>
+<div class="test" id="testBar">מצב בדיקה להורים – ההתקדמות של גיא לא משתנה</div>
+
+<main>
+<!-- HOME -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;align-items:center;background:var(--deep);color:#fff;border-radius:30px;padding:18px;background-image:radial-gradient(circle at 15% 20%,#fff 1.2px,transparent 2px),radial-gradient(circle at 70% 70%,#ffe9a8 1.2px,transparent 2px);background-size:80px 60px,110px 90px}
+.hero .me{width:100%;max-width:230px;margin:auto;display:block;border-radius:50%}
+.hero h2{margin:0 0 6px;font-size:clamp(30px,5vw,44px);line-height:1.05}
+.hero p{margin:0 0 12px;color:#cddcff}
+.buddyRow{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.buddyRow .cr{width:86px}
+.buddyRow b{font-size:20px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+h3{font-size:26px;margin:26px 0 12px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.lv{background:var(--card);border-radius:22px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;border:4px solid transparent}
+.lv:hover:not(:disabled){border-color:var(--gold)}
+.lv b{font-size:15px;color:var(--mute)}
+.lv span{font-size:34px;font-weight:800;letter-spacing:6px;line-height:1.1}
+.lv em{font-style:normal;color:var(--gold);font-size:22px;letter-spacing:2px}
+.lv:disabled{opacity:.4;cursor:default}
+.lv.rev{background:var(--deep);color:#fff}
+@media(max-width:640px){.hero{grid-template-columns:1fr;text-align:center}.hero .me{max-width:150px}.buddyRow,.acts{justify-content:center}}
+</style>
+<section class="view on" id="home">
+  <div class="hero">
+    <img class="me" src="assets/guy.webp" alt="גיא">
+    <div>
+      <h2 id="hello">היי גיא!</h2>
+      <p>רובוטים שובבים בלבלו את כל האותיות! עונים נכון – והיצורים שלך מנצחים אותם. כל אות שאתה לומד מבקיעה יצור חדש.</p>
+      <div class="buddyRow" id="buddyRow"></div>
+      <div class="acts">
+        <button class="big" id="goNext" type="button">יאללה לשחק!</button>
+        <button class="ghost" id="goCol" type="button">האוסף שלי</button>
+      </div>
+    </div>
+  </div>
+  <h3>השלבים</h3>
+  <div class="map" id="map"></div>
+</section>
+
+<!-- PLAY -->
+<style>
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.top button{background:var(--card);padding:0 16px;font-weight:700}
+.top h2{margin:0;font-size:22px;flex:1 1 200px}
+.dots{display:flex;gap:6px;justify-content:center;margin:4px 0 10px}
+.dots i{width:18px;height:18px;border-radius:50%;background:var(--soft)}
+.dots i.ok{background:var(--gold)}
+.arena{position:relative;background:var(--deep);border-radius:30px;min-height:220px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;padding:10px 16px;background-image:radial-gradient(circle at 20% 25%,#fff 1.2px,transparent 2px),radial-gradient(circle at 75% 55%,#ffe9a8 1.2px,transparent 2px);background-size:80px 60px,120px 90px}
+.arena::after{content:"";position:absolute;inset:auto 0 0 0;height:34px;background:#0a1640}
+.bud{position:relative;z-index:2;width:130px;justify-self:center}
+.bot{position:relative;z-index:1;width:140px;justify-self:center;transition:transform .35s}
+.hp{position:absolute;top:12px;left:16px;width:110px;height:12px;background:#0a1640;border-radius:9px;overflow:hidden;z-index:3}
+.hp i{display:block;height:100%;background:#ff7a59;transition:width .4s}
+.jump{animation:jump .8s ease-in-out}
+@keyframes jump{35%{transform:translate(calc(var(--dx)*.5),-70px) rotate(-10deg)}55%,65%{transform:translateX(var(--dx)) scale(1.1)}}
+.shake{animation:shake .5s}
+@keyframes shake{25%{transform:translateX(-14px) rotate(-8deg)}60%{transform:translateX(10px) rotate(6deg)}}
+.zap{position:absolute;z-index:4;width:12px;height:12px;border-radius:50%;background:#ffe27a;box-shadow:0 0 10px 3px #fff;pointer-events:none;animation:zap .7s ease-out forwards}
+@keyframes zap{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.ask{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 6px;flex-wrap:wrap}
+.spk{width:72px;height:72px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 5px 0 #c9941a;flex:none}
+.spk svg{width:38px;height:38px}
+.spk.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.picture{font-size:96px;line-height:1;background:var(--card);border-radius:28px;padding:10px 22px}
+.prompt{font-size:22px;font-weight:700;text-align:center;margin:0 0 10px;color:var(--mute)}
+.opts{display:grid;gap:14px;max-width:640px;margin:0 auto;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.opts button{background:var(--card);box-shadow:0 6px 0 var(--soft);min-height:120px;font-weight:800}
+.opts.letters button{font-size:84px;line-height:1}
+.opts.words button{font-size:clamp(28px,6vw,44px)}
+.opts button.right{background:var(--gold);color:#10204a}
+.opts button.wrong{background:#ffb3a3;color:#10204a;animation:shake .5s}
+</style>
+<section class="view" id="play">
+  <div class="top"><button id="back" type="button">→ חזרה</button><h2 id="lvName"></h2></div>
+  <div class="dots" id="dots"></div>
+  <div class="arena" id="arena">
+    <div class="hp"><i id="hp"></i></div>
+    <div class="bud" id="budBox"></div>
+    <div class="bot" id="botBox"></div>
+  </div>
+  <div class="ask"><button class="spk" id="spk" type="button" aria-label="שמעו שוב"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="#10204a"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#10204a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div id="pic"></div></div>
+  <p class="prompt" id="prompt"></p>
+  <div class="opts" id="opts"></div>
+</section>
+
+<!-- COLLECTION -->
+<style>
+.col{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.card{background:var(--card);border-radius:22px;padding:10px;text-align:center;border:4px solid transparent}
+.card.sel{border-color:var(--gold)}
+.card b{display:block;font-size:19px}
+.card small{color:var(--mute)}
+.card .cr{max-width:110px;margin:0 auto}
+.card.unh{opacity:.75}
+</style>
+<section class="view" id="colV">
+  <div class="top"><button class="back2" type="button">→ חזרה</button><h2>האוסף של גיא</h2></div>
+  <p id="colTxt" style="color:var(--mute)"></p>
+  <div class="col" id="col"></div>
+</section>
+</main>
+
+<!-- OVERLAYS -->
+<style>
+.ov{position:fixed;inset:0;background:rgba(8,16,48,.75);display:none;place-items:center;padding:16px;z-index:10}
+.ov.on{display:grid}
+.ovc{background:var(--card);border-radius:30px;padding:22px;max-width:420px;width:100%;text-align:center}
+.ovc h2{font-size:34px;margin:6px 0;line-height:1.1}
+.ovc .cr{max-width:200px;margin:0 auto}
+.ovc .st{font-size:48px;color:var(--gold);letter-spacing:6px}
+.ovc .st s{text-decoration:none;color:var(--soft)}
+.egg{animation:wob .4s 3}
+@keyframes wob{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.pop{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.15)}}
+.conf{position:fixed;top:-20px;width:12px;height:16px;border-radius:3px;z-index:11;animation:fall 2.4s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.ovc .acts{justify-content:center;margin-top:12px}
+</style>
+<div class="ov" id="hatch"><div class="ovc"><div id="hatchPic"></div><h2 id="hatchT"></h2><p id="hatchP"></p><button class="big" id="hatchB" type="button"></button></div></div>
+<div class="ov" id="win"><div class="ovc"><div id="winPic"></div><div class="st" id="winSt"></div><h2>סיימת את השלב!</h2><p id="winP"></p>
+  <div class="acts"><button class="big" id="winNext" type="button">לשלב הבא!</button><button class="ghost" id="winHome" type="button">למסך הבית</button></div></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const TEST=location.hash==='#test';
+const KEY='yosef-guy-v1'+(TEST?'-test':'');
+if(TEST)$('testBar').style.display='block';
+
+/* ---------- letters, words ---------- */
+const AB='אבגדהוזחטיכלמנסעפצקרשת'.split('');
+const LN=['אָלֶף','בֵּית','גִּימֶל','דָּלֶת','הֵא','וָו','זַיִן','חֵית','טֵית','יוֹד','כָּף','לָמֶד','מֵם','נוּן','סָמֶךְ','עַיִן','פֵּא','צָדִי','קוֹף','רֵישׁ','שִׁין','תָּו'];
+const W=[['אַרְיֵה','🦁'],['אַנָּנָס','🍍'],['בַּיִת','🏠'],['בָּנָנָה','🍌'],['גְּלִידָה','🍦'],['גֶּזֶר','🥕'],['דָּג','🐟'],['דְּבוֹרָה','🐝'],['הַר','⛰️'],['הִיפּוֹפּוֹטָם','🦛'],['וֶרֶד','🌹'],['זֶבְּרָה','🦓'],['חָתוּל','🐱'],['טֶלֶפוֹן','📱'],['טַוָּס','🦚'],['יָרֵחַ','🌙'],['יָד','✋'],['כֶּלֶב','🐶'],['כַּדּוּר','⚽'],['לִימוֹן','🍋'],['לֵב','❤️'],['מְכוֹנִית','🚗'],['מַפְתֵּחַ','🔑'],['נָחָשׁ','🐍'],['נֵר','🕯️'],['סוּס','🐴'],['סֵפֶר','📖'],['עֵץ','🌳'],['עוּגָה','🎂'],['פִּיל','🐘'],['פֶּרַח','🌸'],['צָב','🐢'],['צִפּוֹר','🐦'],['קוֹף','🐒'],['קִפּוֹד','🦔'],['רַכֶּבֶת','🚂'],['רוֹבּוֹט','🤖'],['שֶׁמֶשׁ','☀️'],['שָׁעוֹן','⏰'],['תַּפּוּחַ','🍎'],['תּוּת','🍓'],['זֵיתִים','🫒']]
+ .map(([w,e],i)=>({w,e,i,f:w.normalize('NFD').replace(/[\u0591-\u05C7]/g,'')[0]}));
+const CONF=[['כ','ק','ח'],['ט','ת'],['א','ע','ה'],['ס','ש'],['ב','ו']];
+const conf=(a,b)=>CONF.some(g=>g.includes(a)&&g.includes(b));
+const P={1:'גַּיא, בּוֹא נְשַׂחֵק!',2:'אֵיפֹה הָאוֹת',3:'בְּאֵיזוֹ אוֹת מַתְחִילָה הַמִּלָּה',4:'אֵיזוֹ מִלָּה מַתְאִימָה לַתְּמוּנָה?',5:'אֵיפֹה כָּתוּב',6:'כִּמְעַט! בּוֹא נְנַסֶּה עוֹד פַּעַם.',
+ 7:'כׇּל הַכָּבוֹד, גַּיא!',8:'יוֹפִי!',9:'אַלּוּף!',10:'בּוּל!',11:'וָואוּ, גַּיא, אֵיזֶה חָכָם!',12:'מְעֻלֶּה!',13:'אֲנִי גֵּאֶה בְּךָ, גַּיא!',14:'הַבֵּיצָה בָּקְעָה!',15:'יֵשׁ לְךָ יְצוּר חָדָשׁ!',16:'סִיַּמְתָּ אֶת הַשָּׁלָב!'};
+const PT={2:'איפה האות...?',3:'באיזו אות מתחילה המילה?',4:'איזו מילה מתאימה לתמונה?',5:'איפה כתוב...?'};
+
+/* ---------- recorded audio (filled in when recordings arrive) ---------- */
+// Keys: L1..L22 (letters in AB order), W1..W42 (words in W order), P1..P16 (phrases). Files: audio/<key>.mp3
+const REC=new Set([...Array.from({length:22},(_,i)=>'L'+(i+1)),...Array.from({length:42},(_,i)=>'W'+(i+1)),'P1','P2','P3','P4','P5','P6','P14','P15','P16','E1','E2','E3','E5','E6']);
+const ENC=['E1','E2','E3','E5','E6'].filter(k=>REC.has(k));
+const enc=()=>ENC.length?[rnd(ENC),'']:sayP(rnd([7,8,9,10,11,12,13]));
+let heVoice=null;
+function voices(){try{heVoice=speechSynthesis.getVoices().find(v=>/^he|^iw/i.test(v.lang))||null}catch(e){}}
+try{voices();speechSynthesis.onvoiceschanged=voices}catch(e){}
+let playId=0,curAudio=null;
+function one(key,text,id){return new Promise(res=>{
+  if(id!==playId)return res();
+  if(REC.has(key)){const a=new Audio('audio/'+key+'.mp3');curAudio=a;a.onended=a.onerror=()=>res();a.play().catch(()=>res());return}
+  try{const u=new SpeechSynthesisUtterance(text);u.lang='he-IL';if(heVoice)u.voice=heVoice;u.rate=.85;u.onend=u.onerror=()=>res();speechSynthesis.speak(u);setTimeout(res,4000)}catch(e){res()}
+})}
+async function play(seq){const id=++playId;stopAudio(false);$('spk').classList.add('on');
+  for(const [k,t] of seq){await one(k,t,id);if(id!==playId)return}
+  if(id===playId)$('spk').classList.remove('on')}
+function stopAudio(all=true){if(all)playId++;try{speechSynthesis.cancel()}catch(e){}if(curAudio){curAudio.pause();curAudio=null}$('spk').classList.remove('on')}
+const sayL=l=>['L'+(AB.indexOf(l)+1),LN[AB.indexOf(l)]];
+const sayW=w=>['W'+(w.i+1),w.w];
+const sayP=n=>['P'+n,P[n]];
+
+/* ---------- creatures ---------- */
+const CN=['אַלְפִי','בּוּבִּי','גִּיגִי','דּוּדוּ','הוּפִּי','וִוִּי','זִיזוּ','חֻמְחוּם','טִיטוֹ','יוֹיוֹ','כַּפְכַּף','לוּלוּ','מִימִי','נוּנִי','סַמְבּוּ','עוּגִי','פִּיפּוֹ','צִיצִי','קוּקוּ','רוּרוּ','שׁוּשׁוּ','תּוּתִי'];
+const CC=['#ff7a59','#5fb8ff','#7bd389','#b58cff','#ffb84d','#4fd1c5','#ff6fa8','#8fa6ff','#f2c94c','#56ccf2','#e07b39','#9b51e0','#27ae60','#eb5757','#6fcf97','#f2994a','#2d9cdb','#bb6bd9','#a0785a','#219653','#f06292','#c0392b'];
+function creature(i,evo){
+  const c=CC[i],sh=i%3,ear=i%6,ey=i%4===3?1:2,l=AB[i];
+  const body=sh===0?'<ellipse cx="80" cy="100" rx="52" ry="48"/>':sh===1?'<ellipse cx="80" cy="96" rx="44" ry="56"/>':'<path d="M26 128c-6-46 14-80 54-80s60 34 54 80c-12 12-96 12-108 0z"/>';
+  let top='';
+  if(ear===0)top=`<path d="M40 64l-6-34 30 22zM120 64l6-34-30 22z" fill="${c}"/>`;
+  if(ear===1)top=`<circle cx="40" cy="58" r="17" fill="${c}"/><circle cx="120" cy="58" r="17" fill="${c}"/><circle cx="40" cy="58" r="8" fill="rgba(255,255,255,.35)"/><circle cx="120" cy="58" r="8" fill="rgba(255,255,255,.35)"/>`;
+  if(ear===2)top=`<path d="M64 52l-10-30M96 52l10-30" stroke="${c}" stroke-width="5"/><circle cx="54" cy="20" r="8" fill="#ffe27a"/><circle cx="106" cy="20" r="8" fill="#ffe27a"/>`;
+  if(ear===3)top=`<path d="M56 52l8-26 8 24M72 50l8-30 8 30M88 50l8-24 8 26" fill="${c}"/>`;
+  if(ear===4)top=`<path d="M80 50c-4-20 10-34 26-34-2 18-12 30-26 34z" fill="#6fcf97"/><path d="M80 50c0-10 6-20 18-26" stroke="#2f8f5b" stroke-width="2" fill="none"/>`;
+  if(ear===5)top=`<path d="M46 62c-24-6-30-30-20-40 12 6 20 20 20 40zM114 62c24-6 30-30 20-40-12 6-20 20-20 40z" fill="${c}"/>`;
+  const wings=evo?`<path d="M30 96c-30-20-34-50-18-56 6 20 20 34 18 56zM130 96c30-20 34-50 18-56-6 20-20 34-18 56z" fill="#ffe27a" opacity=".9"/>`:'';
+  const crown=evo?'<path d="M58 44l6-18 10 10 6-14 6 14 10-10 6 18z" fill="#ffc83d" stroke="#fff" stroke-width="2"/>':'';
+  const eye=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.15}" fill="#fff"/><circle cx="${x+2}" cy="${y+3}" r="${r*.55}" fill="#10204a"/><circle cx="${x+4}" cy="${y-1}" r="${r*.2}" fill="#fff"/>`;
+  const eyes=ey===1?eye(80,84,17):eye(62,86,12)+eye(98,86,12);
+  return `<svg class="cr" viewBox="0 0 160 170" role="img" aria-label="${CN[i]}">
+<ellipse cx="80" cy="162" rx="46" ry="6" fill="rgba(0,0,0,.25)"/>${wings}${top}
+<g fill="${c}">${body}</g>
+<ellipse cx="58" cy="${sh===1?66:72}" rx="14" ry="8" fill="rgba(255,255,255,.3)" transform="rotate(-25 58 70)"/>
+${eyes}<path d="M70 106q10 8 20 0" stroke="#10204a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="50" cy="104" r="6" fill="#ff8fab" opacity=".5"/><circle cx="110" cy="104" r="6" fill="#ff8fab" opacity=".5"/>
+<circle cx="80" cy="134" r="17" fill="#fff" opacity=".92"/><text x="80" y="143" text-anchor="middle" font-size="26" font-weight="800" fill="${c}" font-family="Rubik,Arial">${l}</text>
+<ellipse cx="52" cy="150" rx="12" ry="7" fill="${c}"/><ellipse cx="108" cy="150" rx="12" ry="7" fill="${c}"/>${crown}</svg>`;
+}
+const egg=(l,c='#fff')=>`<svg class="cr" viewBox="0 0 160 170" role="img" aria-label="ביצה"><ellipse cx="80" cy="162" rx="40" ry="6" fill="rgba(0,0,0,.2)"/><path d="M80 18c32 0 52 54 52 86 0 30-22 54-52 54s-52-24-52-54c0-32 20-86 52-86z" fill="${c}" stroke="#cfe0ff" stroke-width="4"/><path d="M40 92l14-10 12 12 14-12 14 12 12-12 14 10" stroke="#ffc83d" stroke-width="4" fill="none"/><text x="80" y="132" text-anchor="middle" font-size="30" font-weight="800" fill="#b9c8ee" font-family="Rubik,Arial">${l||'?'}</text></svg>`;
+function robot(k){const c=['#8fa6ff','#ff7a59','#4fd1c5','#b58cff','#f2c94c','#6fcf97','#ff6fa8'][k%7];
+  return `<svg class="cr" id="bot" viewBox="0 0 160 170" role="img" aria-label="רובוט שובב"><ellipse cx="80" cy="162" rx="50" ry="6" fill="rgba(0,0,0,.3)"/>
+<path d="M80 22v18" stroke="#cfe0ff" stroke-width="4"/><circle cx="80" cy="18" r="7" fill="#ff5a5a"/>
+<rect x="34" y="40" width="92" height="66" rx="16" fill="${c}"/><rect x="46" y="52" width="68" height="40" rx="10" fill="#10204a"/>
+<circle cx="66" cy="72" r="7" fill="#7dffb0"/><circle cx="94" cy="72" r="7" fill="#7dffb0"/><path d="M64 84q16 -6 32 0" stroke="#7dffb0" stroke-width="3" fill="none"/>
+<rect x="40" y="110" width="80" height="40" rx="12" fill="${c}"/><rect x="58" y="118" width="44" height="10" rx="5" fill="rgba(255,255,255,.4)"/>
+<rect x="18" y="114" width="18" height="10" rx="5" fill="${c}"/><rect x="124" y="114" width="18" height="10" rx="5" fill="${c}"/>
+<rect x="48" y="150" width="18" height="10" rx="4" fill="#5b6a9a"/><rect x="94" y="150" width="18" height="10" rx="4" fill="#5b6a9a"/></svg>`}
+
+/* ---------- levels ---------- */
+const G=[['א','ב','מ','ש'],['ד','ה','ל','ר'],['ג','ו','ז','נ'],['ח','ט','י','כ'],['ס','ע','פ','צ'],['ק','ת']];
+const LV=G.map((g,i)=>({n:'שלב '+(i+1),l:g,known:G.slice(0,i+1).flat(),k:i===0?2:3})).concat([{n:'החזרה הגדולה',l:AB,known:AB,k:3,rev:1}]);
+const NEED=8;
+
+/* ---------- state ---------- */
+const fresh=()=>({got:{},buddy:'',stars:{},st:{},days:[],ans:0,ok:0,last:'',started:0});
+let S=fresh();
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S=Object.assign(fresh(),o)}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const isOpen=i=>i===0||S.stars[i-1]>0;
+const hatched=()=>Object.keys(S.got).length;
+
+/* ---------- views ---------- */
+function show(v){['home','play','colV'].forEach(x=>$(x).classList.toggle('on',x===v));window.scrollTo(0,0)}
+function hdr(){$('starTot').textContent='★ '+Object.values(S.stars).reduce((a,b)=>a+b,0)}
+function home(){
+  hdr();stopAudio();
+  const b=S.buddy?AB.indexOf(S.buddy):-1;
+  $('buddyRow').innerHTML=b>=0?creature(b,S.got[S.buddy]>1)+`<span><b>${CN[b]}</b><br>החבר שלך לקרב</span>`:'';
+  $('hello').textContent=S.days.length?'היי גיא, איזה כיף שחזרת!':'היי גיא!';
+  $('map').innerHTML=LV.map((l,i)=>{const st=S.stars[i]||0;return `<button type="button" class="lv${l.rev?' rev':''}" data-i="${i}" ${isOpen(i)?'':'disabled'}><b>${l.n}</b><span>${l.rev?'א–ת':l.l.join(' ')}</span><em>${'★'.repeat(st)}${'☆'.repeat(3-st)}</em></button>`}).join('');
+  show('home');
+}
+$('map').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b&&!b.disabled)start(+b.dataset.i)});
+$('goNext').onclick=()=>{let i=LV.findIndex((l,k)=>isOpen(k)&&!S.stars[k]);if(i<0)i=LV.length-1;start(i)};
+$('goCol').onclick=collection;
+document.querySelectorAll('.back2').forEach(b=>b.onclick=home);
+$('back').onclick=home;
+
+/* ---------- game ---------- */
+let R=null;
+function pickOpts(target,pool,k,isWord){
+  const tl=isWord?target.f:target,out=[target],used=[tl];
+  for(const c of shuf(pool.slice())){if(out.length>=k)break;const cl=isWord?c.f:c;
+    if(used.includes(cl)||used.some(u=>conf(u,cl)))continue;out.push(c);used.push(cl)}
+  return shuf(out);
+}
+function mkQ(L){
+  const focus=Math.random()<.7?L.l:L.known,letter=rnd(focus);
+  const words=W.filter(w=>L.known.includes(w.f)),fw=W.filter(w=>focus.includes(w.f));
+  const r=Math.random();let t=r<.4?'L':r<.68?'S':r<.84?'P':'H';
+  if(t!=='L'&&!fw.length)t='L';
+  if(t==='L')return {t,a:letter,o:pickOpts(letter,L.known.length>=L.k?L.known:AB,L.k)};
+  const w=rnd(fw);
+  if(t==='S')return {t,w,a:w.f,o:pickOpts(w.f,L.known.length>=L.k?L.known:AB,L.k)};
+  return {t,w,a:w,o:pickOpts(w,words.length>=L.k?words:W,L.k,1)};
+}
+function start(i){
+  stopAudio();R={i,L:LV[i],done:0,miss:0,first:true,lock:false,last:''};
+  $('lvName').textContent=LV[i].n+(LV[i].rev?'':' – '+LV[i].l.join(' '));
+  const b=S.buddy?AB.indexOf(S.buddy):0;
+  $('budBox').innerHTML=creature(b,S.got[S.buddy]>1);$('botBox').innerHTML=robot(i);
+  show('play');dots();
+  if(!S.started){S.started=1;save();return firstEgg()}
+  next(true);
+}
+function dots(){$('dots').innerHTML=Array.from({length:NEED},(_,k)=>`<i class="${k<R.done?'ok':''}"></i>`).join('');
+  $('hp').style.width=((NEED-R.done)/NEED*100)+'%';const b=$('bot');if(b)b.style.transform=`scale(${.6+.4*(NEED-R.done)/NEED})`}
+function next(hello){
+  let q;for(let n=0;n<8;n++){q=mkQ(R.L);const sig=q.t+(q.w?q.w.w:q.a);if(sig!==R.last){R.last=sig;break}}
+  R.q=q;R.first=true;R.lock=false;
+  $('pic').innerHTML=q.t==='S'||q.t==='P'?`<div class="picture" aria-hidden="true">${q.w.e}</div>`:'';
+  $('prompt').textContent=q.t==='L'?PT[2]:q.t==='S'?PT[3]:q.t==='P'?PT[4]:PT[5];
+  const isL=q.t==='L'||q.t==='S';
+  $('opts').className='opts '+(isL?'letters':'words');$('opts').style.setProperty('--n',q.o.length);
+  $('opts').innerHTML=q.o.map((o,k)=>`<button type="button" data-k="${k}">${isL?o:o.w}</button>`).join('');
+  ask(hello);
+}
+function ask(hello){const q=R.q,seq=hello?[sayP(1)]:[];
+  if(q.t==='L')seq.push(sayP(2),sayL(q.a));
+  else if(q.t==='S')seq.push(sayP(3),sayW(q.w));
+  else if(q.t==='P')seq.push(sayP(4));
+  else seq.push(sayP(5),sayW(q.w));
+  play(seq)}
+$('spk').onclick=()=>{if(R)ask(false)};
+function stat(l,ok){const s=S.st[l]||(S.st[l]={n:0,ok:0,w:0});s.n++;if(ok)s.ok++;else s.w++}
+$('opts').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||R.lock)return;
+  const q=R.q,o=q.o[+b.dataset.k],right=o===q.a;
+  const letter=q.t==='L'||q.t==='S'?q.a:q.a.f;
+  if(!right){
+    b.classList.add('wrong');if(R.first){R.miss++;stat(letter,0);S.ans++;save()}R.first=false;
+    stopAudio();play([sayP(6)]).then(()=>{if(R&&R.q===q&&!R.lock)ask(false)});
+    return}
+  R.lock=true;b.classList.add('right');stopAudio();
+  if(R.first){stat(letter,1);S.ans++;S.ok++}
+  const td=today();if(!S.days.includes(td))S.days.push(td);S.last=td;
+  R.done++;attack();
+  const s=S.st[letter],newHatch=!S.got[letter]&&s&&s.ok>=3,evo=S.got[letter]===1&&s&&s.ok>=8;
+  if(newHatch){S.got[letter]=1;if(!S.buddy)S.buddy=letter}
+  if(evo)S.got[letter]=2;
+  save();
+  play([enc()]);
+  setTimeout(()=>{dots();
+    const after=()=>{R.done>=NEED?finish():next(false)};
+    if(newHatch)hatchShow(letter,false,after);else if(evo)hatchShow(letter,true,after);else after()},1100);
+});
+function attack(){
+  const bb=$('budBox'),br=$('bot').getBoundingClientRect(),me=bb.getBoundingClientRect();
+  bb.style.setProperty('--dx',(br.left+br.width*.6-(me.left+me.width/2))+'px');
+  bb.classList.remove('jump');void bb.offsetWidth;bb.classList.add('jump');
+  setTimeout(()=>{const b=$('bot');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');burst()},420)}
+function burst(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const st=$('arena'),m=$('bot');const sr=st.getBoundingClientRect(),mr=m.getBoundingClientRect();
+  for(let i=0;i<12;i++){const z=document.createElement('i');z.className='zap';z.style.left=(mr.left-sr.left+mr.width/2)+'px';z.style.top=(mr.top-sr.top+mr.height/2)+'px';
+    const a=Math.random()*6.28,r=40+Math.random()*60;z.style.setProperty('--x',Math.cos(a)*r+'px');z.style.setProperty('--y',Math.sin(a)*r+'px');st.appendChild(z);setTimeout(()=>z.remove(),800)}}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cs=['#ffc83d','#5fb8ff','#ff7a59','#7bd389','#fff'];
+  for(let i=0;i<60;i++){const s=document.createElement('i');s.className='conf';s.style.left=Math.random()*100+'vw';s.style.background=rnd(cs);s.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3400)}}
+let hatchDone=null;
+function hatchShow(l,evo,done){
+  const i=AB.indexOf(l);hatchDone=done;
+  $('hatchPic').innerHTML=evo?creature(i,false):egg(l);$('hatchPic').firstChild.classList.add('egg');
+  $('hatchT').textContent=evo?CN[i]+' גדל!':'משהו קורה בביצה...';$('hatchP').textContent='';$('hatchB').style.visibility='hidden';
+  $('hatch').classList.add('on');
+  setTimeout(()=>{$('hatchPic').innerHTML=creature(i,evo);$('hatchPic').firstChild.classList.add('pop');
+    $('hatchT').textContent=evo?'סוּפֶּר '+CN[i]+'!':'הביצה בקעה! '+CN[i];
+    $('hatchP').textContent=evo?'היצור של האות '+l+' קיבל כנפיים וכתר!':'זה היצור של האות '+l+'. הוא נכנס לאוסף שלך!';
+    $('hatchB').textContent='יש!';$('hatchB').style.visibility='visible';confetti();play(evo?[enc()]:[sayP(14),sayP(15)])},1300);
+}
+$('hatchB').onclick=()=>{$('hatch').classList.remove('on');const d=hatchDone;hatchDone=null;if(d)d()};
+function firstEgg(){
+  hatchShow('א',false,()=>{S.got['א']=S.got['א']||1;S.buddy=S.buddy||'א';save();$('budBox').innerHTML=creature(0,false);next(true)});
+  $('hatchT').textContent='הנה ביצה ראשונה בשבילך!';
+}
+function finish(){
+  stopAudio();const st=R.miss<=1?3:R.miss<=3?2:1;S.stars[R.i]=Math.max(S.stars[R.i]||0,st);save();hdr();
+  const b=S.buddy?AB.indexOf(S.buddy):0;$('winPic').innerHTML=creature(b,S.got[S.buddy]>1);
+  $('winSt').innerHTML='★'.repeat(st)+'<s>'+'★'.repeat(3-st)+'</s>';
+  $('winP').textContent='ניצחת את הרובוט השובב! '+(st===3?'שלושה כוכבים – אלוף!':'אפשר לשחק שוב ולקבל עוד כוכבים.');
+  $('winNext').style.display=R.i<LV.length-1?'':'none';
+  $('win').classList.add('on');confetti();play([sayP(16),enc()]);
+}
+$('winNext').onclick=()=>{$('win').classList.remove('on');start(R.i+1)};
+$('winHome').onclick=()=>{$('win').classList.remove('on');home()};
+
+/* ---------- collection ---------- */
+function collection(){
+  stopAudio();
+  $('colTxt').textContent='יש לך '+hatched()+' יצורים מתוך 22. כל אות שאתה עונה עליה נכון 3 פעמים – בוקעת! לוחצים על יצור כדי לבחור אותו לקרב.';
+  $('col').innerHTML=AB.map((l,i)=>{const g=S.got[l];
+    return g?`<button type="button" class="card${S.buddy===l?' sel':''}" data-l="${l}">${creature(i,g>1)}<b>${g>1?'סוּפֶּר ':''}${CN[i]}</b><small>${S.buddy===l?'החבר שלך לקרב':'האות '+l}</small></button>`
+      :`<div class="card unh">${egg(l)}<b>???</b><small>האות ${l}</small></div>`}).join('');
+  show('colV');
+}
+$('col').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;S.buddy=b.dataset.l;save();play([['L'+(AB.indexOf(S.buddy)+1),LN[AB.indexOf(S.buddy)]]]);collection()});
+
+load();home();
+}
+</script>
+</body>
+</html>

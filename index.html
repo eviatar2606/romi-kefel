@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ילדי יוסף</title>
+<meta name="claude:search" content="אפליקציית למידה משפחתית בעברית עם מסך פתיחה, סרטון קצר ובחירת פרופיל לכל ילד. רומי מתרגלת כפל וחילוק, וגיא לומד אותיות ומילים עם הקראה בקול. יש אזור הורים עם נתונים, איפוס ומצב בדיקה. עיצוב לילי סגול־כחול עם זהב.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1b1446">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ילדי יוסף">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1b1446;--ink:#f4f0ff;--card:#2a2163;--soft:#3b3083;--gold:#ffc83d;--pink:#ff4f9a;--mute:#c3b8f0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip;
+ background-image:radial-gradient(circle at 15% 20%,#fff 1.2px,transparent 2px),radial-gradient(circle at 70% 65%,#ffe9a8 1.2px,transparent 2px);background-size:90px 70px,130px 100px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:44px;border-radius:16px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.view{display:none}.view.on{display:block}
+.big{background:var(--gold);color:#1b1446;font-weight:800;font-size:22px;padding:12px 30px;box-shadow:0 6px 0 #c9941a}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #c9941a}
+.ghost{background:var(--soft);font-weight:700;padding:10px 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- START -->
+<style>
+#start{min-height:100%;display:none;place-items:center;text-align:center;padding:24px 16px}
+#start.on{display:grid}
+#start h1{font-size:clamp(46px,11vw,96px);line-height:1;margin:0 0 8px;font-weight:800;color:var(--gold);text-shadow:0 4px 30px rgba(255,200,61,.35)}
+#start p{color:var(--mute);margin:0 0 22px;font-size:20px}
+.fam{display:flex;justify-content:center;margin-bottom:26px}
+.fam img{width:clamp(70px,16vw,120px);border-radius:50%;margin-inline-start:-14px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.fam img:first-child{margin-inline-start:0}
+</style>
+<section class="view" id="start">
+  <div>
+    <div class="fam"><img src="assets/romi.webp" alt="רומי"><img src="assets/guy.webp" alt="גיא"><img src="assets/yaara.webp" alt="יערה"><img src="assets/eviatar.webp" alt="אביתר"></div>
+    <h1>ילדי יוסף</h1>
+    <p>משחקים, לומדים ומנצחים – ביחד</p>
+    <button class="big" id="go" type="button">בואו נתחיל!</button>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<style>
+#vid{position:fixed;inset:0;background:#000;z-index:20;display:none}
+#vid.on{display:block}
+#vid video{width:100%;height:100%;object-fit:cover;display:block}
+.vt{position:absolute;inset:0;display:grid;place-items:end center;pointer-events:none;text-align:center;padding:0 6vw 16vh;background:linear-gradient(to top,rgba(0,0,0,.6),transparent 45%)}
+.vt div{grid-area:1/1;opacity:0;transform:scale(.92);transition:opacity .6s ease,transform 2.4s ease;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.9)}
+.vt div.on{opacity:1;transform:scale(1)}
+.vt small{display:block;font-size:clamp(18px,3.4vw,30px);letter-spacing:.02em;color:#ffe9a8;font-weight:500}
+.vt b{display:block;font-size:clamp(40px,9vw,92px);line-height:1.05;font-weight:800}
+.vt .gold{color:var(--gold);text-shadow:0 0 30px rgba(255,200,61,.6),0 4px 24px rgba(0,0,0,.8)}
+#skip{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));left:20px;background:rgba(0,0,0,.55);color:#fff;font-weight:700;padding:0 22px;font-size:18px;border:2px solid rgba(255,255,255,.5)}
+</style>
+<div id="vid"><video id="v" playsinline preload="auto" poster="assets/intro-poster.jpg"></video>
+<div class="vt" aria-live="polite"><div id="t1"><b>אבא הפקות</b><small>מציג</small></div><div id="t2"><small>משחק במהדורה מיוחדת</small><b>למשפחת יוסף</b></div><div id="t3"><b class="gold">מוכנים?</b></div></div><button id="skip" type="button">דילוג ←</button></div>
+
+<!-- PICKER -->
+<style>
+#pick{padding:28px max(4vw,16px) 40px;max-width:1000px;margin:0 auto;text-align:center}
+#pick h1{font-size:clamp(34px,7vw,56px);margin:0 0 4px;color:var(--gold);line-height:1.05}
+#pick h2{font-size:22px;margin:0 0 22px;color:var(--mute);font-weight:500}
+.kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,4vw,40px);max-width:760px;margin:0 auto}
+.kid{background:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px;text-decoration:none;color:inherit;border-radius:30px}
+.kid img{width:100%;max-width:300px;border-radius:50%;transition:transform .2s;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.kid:hover img{transform:scale(1.04) rotate(-2deg)}
+.kid b{font-size:30px}
+.kid span{color:var(--mute);font-size:16px}
+.parents{margin-top:34px;display:flex;justify-content:center;gap:22px;align-items:center;flex-wrap:wrap}
+.parents p{width:100%;margin:0;color:var(--mute)}
+.par{background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px}
+.par img{width:84px;border-radius:50%;opacity:.9}
+.par b{font-size:16px}
+</style>
+<section class="view" id="pick">
+  <h1>ילדי יוסף</h1>
+  <h2>מי משחק היום?</h2>
+  <div class="kids">
+    <a class="kid" href="romi.html"><img src="assets/romi.webp" alt=""><b>רומי</b><span id="romiSub">כפל וחילוק</span></a>
+    <a class="kid" href="guy.html"><img src="assets/guy.webp" alt=""><b>גיא</b><span id="guySub">אותיות ומילים</span></a>
+  </div>
+  <div class="parents">
+    <p>הורים</p>
+    <button class="par" type="button" data-p="אביתר"><img src="assets/eviatar.webp" alt=""><b>אביתר</b></button>
+    <button class="par" type="button" data-p="יערה"><img src="assets/yaara.webp" alt=""><b>יערה</b></button>
+  </div>
+</section>
+
+<!-- PARENTS -->
+<style>
+#par{padding:20px max(3vw,16px) 40px;max-width:1100px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.top h2{margin:0;font-size:26px;flex:1}
+.top button{background:var(--card);padding:0 16px;font-weight:700}
+.gate{background:var(--card);border-radius:24px;padding:20px;max-width:460px}
+.gate input{font:inherit;font-size:24px;width:130px;padding:8px 12px;border-radius:12px;border:2px solid var(--soft);background:var(--bg);color:var(--ink);text-align:center}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pc{background:var(--card);border-radius:24px;padding:16px}
+.pc h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:26px}
+.pc h3 img{width:56px;border-radius:50%}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-bottom:14px}
+.tile{background:var(--soft);border-radius:14px;padding:8px 10px}
+.tile b{display:block;font-size:24px;line-height:1.15}
+.tile span{color:var(--mute);font-size:13px}
+.pc h4{margin:12px 0 6px;font-size:17px}
+.row{display:grid;grid-template-columns:62px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14px;margin-bottom:4px}
+.tr{height:12px;background:var(--bg);border-radius:99px;overflow:hidden}
+.tr i{display:block;height:100%;background:var(--gold)}
+.lets{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;direction:rtl}
+.lets .lt{min-height:0;padding:0;color:inherit;aspect-ratio:1;display:grid;place-items:center;border-radius:8px;background:var(--bg);font-weight:800;font-size:clamp(13px,2vw,18px)}
+.lets .lt.p{background:var(--soft)}.lets .lt.m{background:var(--gold);color:#1b1446}.lets .lt.e{background:var(--pink);color:#fff}
+.wds{display:flex;flex-wrap:wrap;gap:6px}.wd{background:var(--soft);min-height:36px;padding:0 10px;font-size:15px;border-radius:12px}
+.hard{margin:0;padding-inline-start:20px;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btns a{background:var(--gold);color:#1b1446;font-weight:800;text-decoration:none;border-radius:16px;padding:10px 16px;display:inline-flex;align-items:center}
+.warn{color:#ffb3c8;font-weight:700}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.set{background:var(--card);border-radius:24px;padding:16px;margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.set p{margin:0;flex:1}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+</style>
+<section class="view" id="par">
+  <div class="top"><button id="parBack" type="button">→ חזרה</button><h2 id="parT">אזור הורים</h2></div>
+  <div class="gate" id="gate">
+    <p id="gateHi"></p>
+    <p style="font-size:26px;font-weight:800"><span class="ltr" id="gateQ"></span></p>
+    <input id="gateIn" inputmode="numeric" autocomplete="off" aria-label="תשובה">
+    <button class="big" id="gateOk" type="button" style="font-size:18px;padding:8px 20px;margin-inline-start:8px">כניסה</button>
+    <p id="gateErr" class="warn"></p>
+  </div>
+  <div id="dash" style="display:none">
+    <div class="cols">
+      <div class="pc" id="pcRomi"></div>
+      <div class="pc" id="pcGuy"></div>
+    </div>
+    <div class="set"><p>סרטון הפתיחה: <b id="vidState"></b></p><button class="ghost" id="vidT" type="button"></button></div>
+  </div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const del=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const FAM='yosef-family-v1';
+const PH=[['P1','גיא, בוא נשחק'],['P2','איפה האות'],['P3','באיזו אות מתחילה'],['P4','איזו מילה לתמונה'],['P5','איפה כתוב'],['P6','כמעט! עוד פעם'],['E1','עידוד 1'],['E2','עידוד 2'],['E3','עידוד 3'],['E5','עידוד 5'],['E6','עידוד 6'],['P14','הביצה בקעה'],['P15','יצור חדש'],['P16','סיימת את השלב']];
+const WDS='אַרְיֵה אַנָּנָס בַּיִת בָּנָנָה גְּלִידָה גֶּזֶר דָּג דְּבוֹרָה הַר הִיפּוֹפּוֹטָם וֶרֶד זֶבְּרָה חָתוּל טֶלֶפוֹן טַוָּס יָרֵחַ יָד כֶּלֶב כַּדּוּר לִימוֹן לֵב מְכוֹנִית מַפְתֵּחַ נָחָשׁ נֵר סוּס סֵפֶר עֵץ עוּגָה פִּיל פֶּרַח צָב צִפּוֹר קוֹף קִפּוֹד רַכֶּבֶת רוֹבּוֹט שֶׁמֶשׁ שָׁעוֹן תַּפּוּחַ תּוּת זֵיתִים'.split(' ');
+let F=Object.assign({video:true},get(FAM)||{});
+function show(v){['start','pick','par'].forEach(x=>$(x).classList.toggle('on',x===v));window.scrollTo(0,0)}
+const fmtD=s=>s?s.split('-').reverse().join('.'):'עוד לא';
+const fk=(a,b)=>Math.min(a,b)+'x'+Math.max(a,b);
+
+/* ---------- start & video ---------- */
+const v=$('v');
+const TT=[['t1',.4,2.7],['t2',3,5.6],['t3',5.9,8.5]];let traf=0;
+function titles(){const t=v.currentTime;TT.forEach(([id,a,b])=>$(id).classList.toggle('on',t>=a&&t<b));traf=requestAnimationFrame(titles)}
+v.onplay=()=>{cancelAnimationFrame(traf);titles()};
+function endVideo(){cancelAnimationFrame(traf);TT.forEach(([id])=>$(id).classList.remove('on'));try{v.pause()}catch(e){}$('vid').classList.remove('on');picker()}
+$('go').onclick=()=>{
+  if(!F.video)return picker();
+  v.src='assets/intro.mp4';$('vid').classList.add('on');
+  const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;v.play().catch(endVideo)});
+};
+v.onended=endVideo;v.onerror=endVideo;$('skip').onclick=endVideo;
+
+/* ---------- picker ---------- */
+function picker(){
+  const r=get('romi-kefel-v1'),g=get('yosef-guy-v1');
+  const rs=r&&r.stars?Object.values(r.stars).reduce((a,b)=>a+b,0):0;
+  $('romiSub').textContent=rs?'כפל וחילוק · ★ '+rs:'כפל וחילוק';
+  const gh=g&&g.got?Object.keys(g.got).length:0;
+  $('guySub').textContent=gh?'אותיות ומילים · '+gh+' יצורים':'אותיות ומילים';
+  show('pick');
+}
+document.querySelectorAll('.par').forEach(b=>b.onclick=()=>parent(b.dataset.p));
+
+/* ---------- parent area ---------- */
+let gateA=0;
+function parent(who){
+  const a=12+Math.floor(Math.random()*18),b=11+Math.floor(Math.random()*8);gateA=a*b;
+  $('parT').textContent='אזור הורים';$('gateHi').textContent='היי '+who+'! תרגיל קטן לפני הכניסה:';
+  $('gateQ').textContent=a+' × '+b+' = ?';$('gateIn').value='';$('gateErr').textContent='';
+  $('gate').style.display='';$('dash').style.display='none';show('par');
+}
+$('parBack').onclick=picker;
+$('gateOk').onclick=()=>{if(+$('gateIn').value===gateA)dash();else $('gateErr').textContent='לא נכון – נסו שוב.'};
+$('gateIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('gateOk').click()});
+function streak(days){const s=new Set(days||[]);let d=new Date(),n=0;const ds=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+  if(!s.has(ds(d)))d.setDate(d.getDate()-1);while(s.has(ds(d))){n++;d.setDate(d.getDate()-1)}return n}
+const tiles=T=>'<div class="tiles">'+T.map(([v,l])=>`<div class="tile"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')+'</div>';
+function resetBlock(id,label){return `<div class="btns">${id==='romi'?'<a href="romi.html#test">לשחק כמו רומי (בדיקה)</a>':'<a href="guy.html#test">לשחק כמו גיא (בדיקה)</a>'}
+  <button class="ghost" type="button" data-reset="${id}">איפוס ההתקדמות של ${label}</button>
+  <button class="ghost" type="button" data-test="${id}">ניקוי נתוני הבדיקה</button></div><p class="warn" id="ask-${id}" style="display:none">בטוח? הכול יימחק. <button class="ghost" type="button" data-yes="${id}">כן, לאפס</button></p>`}
+function dash(){
+  $('gate').style.display='none';$('dash').style.display='';
+  /* Romi */
+  const r=get('romi-kefel-v1')||{};const st=r.st||{},fa=r.facts||{};
+  const mast=Object.values(fa).filter(x=>x>=2).length,stars=Object.values(r.stars||{}).reduce((a,b)=>a+b,0);
+  const acc=r.ans?Math.round(r.ok/r.ans*100)+'%':'–',avg=r.ok?(r.tsum/r.ok/1000).toFixed(1)+' שנ׳':'–';
+  let rows='';for(let n=1;n<=10;n++){let m=0;for(let b=1;b<=10;b++)if((fa[fk(n,b)]||0)>=2)m++;rows+=`<div class="row"><span>לוח ${n}</span><div class="tr"><i style="width:${m*10}%"></i></div><span>${m}/10</span></div>`}
+  const hard=Object.entries(st).filter(([k,s])=>s.w>0||s.t>3500).sort((x,y)=>(y[1].w*3+y[1].t/1500)-(x[1].w*3+x[1].t/1500)).slice(0,6)
+    .map(([k,s])=>{const [a,b]=k.split('x');return `<li><span class="ltr">${esc(b)} × ${esc(a)} = ${a*b}</span> – ${s.w===1?'טעות אחת':esc(s.w)+' טעויות'}${s.t?', '+(s.t/1000).toFixed(1)+' שנ׳':''}</li>`}).join('');
+  $('pcRomi').innerHTML=`<h3><img src="assets/romi.webp" alt="">רומי</h3>`+tiles([[(r.days||[]).length,'ימים ששיחקה'],[streak(r.days),'רצף ימים'],[acc,'תשובות נכונות'],[avg,'זמן ממוצע'],[mast+'/55','תרגילים בזיכרון'],[stars,'כוכבים'],[fmtD(r.last),'שיחקה לאחרונה']])
+    +`<h4>בזיכרון לפי לוח</h4>${rows}<h4>הכי קשה לה עכשיו</h4><ol class="hard">${hard||'<li>עוד אין מספיק נתונים.</li>'}</ol>`+resetBlock('romi','רומי');
+  /* Guy */
+  const g=get('yosef-guy-v1')||{};const gs=g.st||{},got=g.got||{};
+  const gacc=g.ans?Math.round(g.ok/g.ans*100)+'%':'–',gst=Object.values(g.stars||{}).reduce((a,b)=>a+b,0);
+  const AB='אבגדהוזחטיכלמנסעפצקרשת'.split('');
+  const lets=AB.map((l,n)=>{const s=gs[l];const c=got[l]?'m':s&&s.w>s.ok?'e':s?'p':'';return `<button type="button" class="lt ${c}" data-snd="L${n+1}" title="${s?s.ok+' נכון, '+s.w+' טעויות':''}">${l}</button>`}).join('');
+  const ghard=Object.entries(gs).filter(([l,s])=>s.w>0).sort((x,y)=>(y[1].w-y[1].ok/3)-(x[1].w-x[1].ok/3)).slice(0,6)
+    .map(([l,s])=>`<li>האות ${esc(l)} – ${s.w===1?'טעות אחת':esc(s.w)+' טעויות'}, ${esc(s.ok)} נכונות</li>`).join('');
+  $('pcGuy').innerHTML=`<h3><img src="assets/guy.webp" alt="">גיא</h3>`+tiles([[(g.days||[]).length,'ימים ששיחק'],[streak(g.days),'רצף ימים'],[gacc,'נכון בניסיון ראשון'],[Object.keys(got).length+'/22','יצורים שבקעו'],[gst,'כוכבים'],[fmtD(g.last),'שיחק לאחרונה']])
+    +`<h4>אותיות (זהוב = שולט, ורוד = מתקשה) · לוחצים על אות כדי לשמוע את ההקלטה</h4><div class="lets">${lets}</div><h4>הקלטות · לוחצים כדי לשמוע</h4><div class="wds">${PH.map(([k,t])=>`<button type="button" class="wd" data-snd="${k}">${t}</button>`).join('')}</div><h4>מילים</h4><div class="wds">${WDS.map((w,i)=>`<button type="button" class="wd" data-snd="W${i+1}">${w}</button>`).join('')}</div><h4>אותיות שקשות לו</h4><ol class="hard">${ghard||'<li>עוד אין מספיק נתונים.</li>'}</ol>`+resetBlock('guy','גיא');
+  $('vidState').textContent=F.video?'מתנגן בכל פתיחה':'כבוי';$('vidT').textContent=F.video?'לכבות':'להדליק';
+}
+$('dash').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.snd){try{const au=new Audio('audio/'+b.dataset.snd+'.mp3');au.play().catch(()=>{})}catch(x){}return}
+  if(b.dataset.reset)$('ask-'+b.dataset.reset).style.display='block';
+  if(b.dataset.yes){del(b.dataset.yes==='romi'?'romi-kefel-v1':'yosef-guy-v1');dash()}
+  if(b.dataset.test){del(b.dataset.test==='romi'?'romi-kefel-v1-test':'yosef-guy-v1-test');b.textContent='נוקה ✓'}
+  if(b.id==='vidT'){F.video=!F.video;put(FAM,F);dash()}
+});
+
+/* ---------- boot ---------- */
+show('start');
+}
+</script>
+</body>
+</html>
