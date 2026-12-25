@@ -514,10 +514,11 @@ $('opts').addEventListener('click',e=>{
   if(newHatch){S.got[letter]=1;S.coins+=5;if(!S.buddy)S.buddy=letter}
   if(evo)S.got[letter]=2;
   save();
-  if(usingLeg()){roar(legOf(S.legend).s,true);setTimeout(()=>play([enc()]),650)}else play([enc()]);
-  setTimeout(()=>{dots();
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const said=usingLeg()?(roar(legOf(S.legend).s,true),wait(650).then(()=>play([enc()]))):play([enc()]);
+  Promise.all([Promise.race([said,wait(4500)]),wait(usingLeg()?1000:850)]).then(()=>wait(250)).then(()=>{if(!R||R.q!==q)return;dots();
     const after=()=>{R.done>=NEED?finish():next(false)};
-    if(newHatch)hatchShow(letter,false,after);else if(evo)hatchShow(letter,true,after);else after()},usingLeg()?1000:850);
+    if(newHatch)hatchShow(letter,false,after);else if(evo)hatchShow(letter,true,after);else after()});
 });
 function attack(){
   const bb=$('budBox'),br=$('bot').getBoundingClientRect(),me=bb.getBoundingClientRect();
