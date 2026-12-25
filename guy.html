@@ -11,8 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e8f1ff,#0b1533);--ink:light-dark(#10204a,#eef4ff);--card:light-dark(#fff,#16264f);--soft:light-dark(#cfe0ff,#24396e);--deep:#12235a;--gold:#ffc83d;--sky:#5fb8ff;--mute:light-dark(#4f6290,#a9bbe6)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:#e8f1ff;--ink:#10204a;--card:#fff;--soft:#cfe0ff;--deep:#12235a;--gold:#ffc83d;--sky:#5fb8ff;--mute:#4f6290}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1533;--ink:#eef4ff;--card:#16264f;--soft:#24396e;--mute:#a9bbe6}}
+:root[data-theme=light]{color-scheme:light;--bg:#e8f1ff;--ink:#10204a;--card:#fff;--soft:#cfe0ff;--deep:#12235a;--gold:#ffc83d;--sky:#5fb8ff;--mute:#4f6290}:root[data-theme=dark]{color-scheme:dark;--bg:#0b1533;--ink:#eef4ff;--card:#16264f;--soft:#24396e;--mute:#a9bbe6}
+
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
@@ -91,7 +93,7 @@ h3{font-size:26px;margin:26px 0 12px}
 .dots i{width:18px;height:18px;border-radius:50%;background:var(--soft)}
 .dots i.ok{background:var(--gold)}
 .arena{position:relative;background:var(--deep);border-radius:30px;min-height:220px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;padding:10px 16px;background-image:radial-gradient(circle at 20% 25%,#fff 1.2px,transparent 2px),radial-gradient(circle at 75% 55%,#ffe9a8 1.2px,transparent 2px);background-size:80px 60px,120px 90px}
-.arena::after{content:"";position:absolute;inset:auto 0 0 0;height:34px;background:#0a1640}
+.arena::after{content:"";position:absolute;top:auto;right:0;bottom:0;left:0;height:34px;background:#0a1640}
 .bud{position:relative;z-index:2;width:130px;justify-self:center}
 .bot{position:relative;z-index:1;width:140px;justify-self:center;transition:transform .35s}
 .hp{position:absolute;top:12px;left:16px;width:110px;height:12px;background:#0a1640;border-radius:9px;overflow:hidden;z-index:3}
@@ -148,7 +150,7 @@ h3{font-size:26px;margin:26px 0 12px}
 
 <!-- OVERLAYS -->
 <style>
-.ov{position:fixed;inset:0;background:rgba(8,16,48,.75);display:none;place-items:center;padding:16px;z-index:10}
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(8,16,48,.75);display:none;place-items:center;padding:16px;z-index:10}
 .ov.on{display:grid}
 .ovc{background:var(--card);border-radius:30px;padding:22px;max-width:420px;width:100%;text-align:center}
 .ovc h2{font-size:34px;margin:6px 0;line-height:1.1}
@@ -168,7 +170,7 @@ h3{font-size:26px;margin:26px 0 12px}
   <div class="acts"><button class="big" id="winNext" type="button">לשלב הבא!</button><button class="ghost" id="winHome" type="button">למסך הבית</button></div></div></div>
 
 <script>
-{
+(function(){
 const $=id=>document.getElementById(id);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -395,7 +397,7 @@ function collection(){
 $('col').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;S.buddy=b.dataset.l;save();play([['L'+(AB.indexOf(S.buddy)+1),LN[AB.indexOf(S.buddy)]]]);collection()});
 
 load();home();
-}
+})();
 </script>
 </body>
 </html>

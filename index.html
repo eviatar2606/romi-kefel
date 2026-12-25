@@ -40,7 +40,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .fam img{width:clamp(70px,16vw,120px);border-radius:50%;margin-inline-start:-14px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .fam img:first-child{margin-inline-start:0}
 </style>
-<section class="view" id="start">
+<section class="view on" id="start">
   <div>
     <div class="fam"><img src="assets/romi.webp" alt="רומי"><img src="assets/guy.webp" alt="גיא"><img src="assets/yaara.webp" alt="יערה"><img src="assets/eviatar.webp" alt="אביתר"></div>
     <h1>ילדי יוסף</h1>
@@ -51,10 +51,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 
 <!-- VIDEO -->
 <style>
-#vid{position:fixed;inset:0;background:#000;z-index:20;display:none}
+#vid{position:fixed;top:0;right:0;bottom:0;left:0;background:#000;z-index:20;display:none}
 #vid.on{display:block}
 #vid video{width:100%;height:100%;object-fit:cover;display:block}
-.vt{position:absolute;inset:0;display:grid;place-items:end center;pointer-events:none;text-align:center;padding:0 6vw 16vh;background:linear-gradient(to top,rgba(0,0,0,.6),transparent 45%)}
+.vt{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:end center;pointer-events:none;text-align:center;padding:0 6vw 16vh;background:linear-gradient(to top,rgba(0,0,0,.6),transparent 45%)}
 .vt div{grid-area:1/1;opacity:0;transform:scale(.92);transition:opacity .6s ease,transform 2.4s ease;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.9)}
 .vt div.on{opacity:1;transform:scale(1)}
 .vt small{display:block;font-size:clamp(18px,3.4vw,30px);letter-spacing:.02em;color:#ffe9a8;font-weight:500}
@@ -148,7 +148,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </section>
 
 <script>
-{
+(function(){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
@@ -184,11 +184,11 @@ function picker(){
   $('guySub').textContent=gh?'אותיות ומילים · '+gh+' יצורים':'אותיות ומילים';
   show('pick');
 }
-document.querySelectorAll('.par').forEach(b=>b.onclick=()=>parent(b.dataset.p));
+document.querySelectorAll('.par').forEach(b=>b.onclick=()=>parentArea(b.dataset.p));
 
 /* ---------- parent area ---------- */
 let gateA=0;
-function parent(who){
+function parentArea(who){
   const a=12+Math.floor(Math.random()*18),b=11+Math.floor(Math.random()*8);gateA=a*b;
   $('parT').textContent='אזור הורים';$('gateHi').textContent='היי '+who+'! תרגיל קטן לפני הכניסה:';
   $('gateQ').textContent=a+' × '+b+' = ?';$('gateIn').value='';$('gateErr').textContent='';
@@ -235,7 +235,7 @@ $('dash').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 
 /* ---------- boot ---------- */
 show('start');
-}
+})();
 </script>
 </body>
 </html>
