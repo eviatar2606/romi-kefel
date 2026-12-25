@@ -22,6 +22,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:44px;border
 button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.fixr{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.fixb{font-size:17px;padding:0 18px}
 </style>
 </head>
 <body>
@@ -394,6 +395,8 @@ h3{font-size:24px;margin:26px 0 4px}
     <button class="big" id="puffGo" type="button"></button>
   </div>
 </div>
+<div class="ov" id="cb" style="z-index:13"><div class="ovc"><div id="cbPic" style="max-width:170px;margin:0 auto"></div><h2 id="cbT"></h2><p id="cbP"></p>
+  <div class="acts"><button class="big" id="cbYes" type="button">כן, לקנות!</button><button class="ghost" id="cbNo" type="button">לא עכשיו</button></div></div></div>
 <div class="ov" id="pz">
   <div class="ovc">
     <h2>הפסקה קטנה</h2>
@@ -409,7 +412,7 @@ h3{font-size:24px;margin:26px 0 4px}
     <p id="ovTxt"></p>
     <p class="ene" id="ovEne"></p>
     <p id="ovMon" style="font-weight:700"></p>
-    <div class="acts"><button class="big" id="ovNext" type="button">לשלב הבא!</button><button class="ghost" id="ovAgain" type="button">עוד פעם</button><button class="ghost" id="ovHome" type="button">למסך הראשי</button></div>
+    <div class="acts"><button class="big" id="ovNext" type="button">לשלב הבא!</button><button class="big" id="ovFix" type="button" style="display:none"></button><button class="ghost" id="ovAgain" type="button">עוד פעם</button><button class="ghost" id="ovHome" type="button">למסך הראשי</button></div>
   </div>
 </div>
 
@@ -862,6 +865,10 @@ function finish(){
   $('ovStars').innerHTML=rev?'':'★'.repeat(st)+'<s>'+'★'.repeat(3-st)+'</s>';
   $('ovTitle').textContent=rev?'הצלליות חזרו למקום!':G.i===8||G.i===14?'רומי ניצחה את '+m.n+'!':'השלב הושלם!';
   $('ovTxt').textContent=rev?'כל הכבוד, רומי! התרגילים הקשים נהיים קלים יותר.':rnd(st===3?P.end3:st===2?P.end2:P.end1);
+  {const p=prog(),w=weak(),f=FR.find(f=>!S.fr.includes(f.id)&&p[f.need[0]]>=f.need[1]);
+   const fb=$('ovFix');fb.style.display='none';
+   if(!rev&&f&&!w.ok){$('ovTxt').textContent+=' '+fixTxt(w,f);
+     const k=w.fix.includes(String(G.i))?G.i:+w.fix[0];fb.dataset.go=k;fb.textContent=(k===G.i?'עוד פעם – ל־3 כוכבים!':'ל'+lvName(k)+' ★');fb.style.display=''}}
   $('ovEne').textContent='אנרגיית אור: '+G.pts+' מתוך '+G.need*3+'  ·  +'+G.earn+' ✦';
   const cheap=SHOP.flatMap(c=>c.items).filter(x=>!S.own.includes(x[0]+'')&&x[2]<=S.sp).length;
   $('ovMon').textContent=((rev&&S.revDone)||!rev?m.n+' נכנס לאלבום הצלליות! ':'')+(cheap?'יש לך מספיק ניצוצות לפריט חדש בחדר של רומי!':'');
@@ -871,9 +878,16 @@ function finish(){
 }
 let unQ=[];
 function prog(){return {lv:Object.keys(S.stars).length,st:Object.values(S.stars).reduce((a,b)=>a+b,0),m:mastered()}}
+function lvName(i){i=+i;return i<9?'שלב '+(i+1)+' בכפל':i<15?'שלב '+(i-8)+' בחילוק':'סבב חזרה'}
+function weak(){const e=Object.entries(S.stars),low=e.filter(([k,v])=>v<3),one=e.filter(([k,v])=>v<2);
+  const n=Math.max(one.length,low.length-2);return {ok:n<=0,n,fix:low.sort((a,b)=>a[1]-b[1]).map(([k])=>k)}}
+function fixTxt(w,f){return (w.n===1?(w.fix.length>1?'עוד שלב אחד מתוך: ':'עוד '):'עוד '+w.n+' שלבים מתוך: ')+w.fix.map(lvName).join(', ')+' – לשלושה כוכבים, ו'+f.n+' מצטרפת!'}
+function fixBtns(){const p=prog(),w=weak();if(w.ok||!FR.some(f=>!S.fr.includes(f.id)&&p[f.need[0]]>=f.need[1]))return '';
+  return '<div class="fixr">'+w.fix.map(k=>`<button type="button" class="big fixb" data-go="${k}">${lvName(k)} ★ לשפר</button>`).join('')+'</div>'}
+function frReady(f,p){return p[f.need[0]]>=f.need[1]&&weak().ok}
 function checkUnlocks(){const p=prog(),out=[];
   if(!S.puff&&p.lv>=3){S.puff=1;S.att='puff';out.push('puff')}
-  FR.forEach(f=>{if(!S.fr.includes(f.id)&&p[f.need[0]]>=f.need[1]){S.fr.push(f.id);if(!buddy())S.buddy=f.id;out.push(f.id)}});
+  FR.forEach(f=>{if(!S.fr.includes(f.id)&&frReady(f,p)){S.fr.push(f.id);if(!buddy())S.buddy=f.id;out.push(f.id)}});
   save();return out}
 function showUnlocks(list){unQ=list.slice();nextUnlock()}
 function nextUnlock(){const id=unQ.shift();if(!id){$('puffOv').classList.remove('on');return}
@@ -886,6 +900,7 @@ function nextUnlock(){const id=unQ.shift();if(!id){$('puffOv').classList.remove(
   $('puffOv').classList.add('on');confetti();speak($('unT').textContent)}
 $('puffGo').onclick=nextUnlock;
 $('ovNext').onclick=()=>{$('ov').classList.remove('on');start(G.i+1)};
+$('ovFix').onclick=()=>{$('ov').classList.remove('on');start(+$('ovFix').dataset.go)};
 $('ovAgain').onclick=()=>{$('ov').classList.remove('on');start(G.i)};
 $('ovHome').onclick=()=>{$('ov').classList.remove('on');home()};
 function confetti(){
@@ -912,23 +927,30 @@ function shop(msg){
   const atk=`<h4>מי צדה את הצלליות?</h4><div class="att">
    <button type="button" class="it${S.att!=='puff'||!S.puff?' wear':''}" data-att="beam"><div class="bm"><i></i></div><b>קרני אור</b><small>${S.att!=='puff'||!S.puff?'בשימוש עכשיו':'לבחור'}</small></button>
    <button type="button" class="it${S.puff&&S.att==='puff'?' wear':''}" data-att="puff" ${S.puff?'':'disabled'}>${puffSvg()}<b>פאף</b><small>${!S.puff?'נפתחת אחרי 3 שלבים':S.att==='puff'?'בשימוש עכשיו':'לבחור'}</small></button></div>`;
-  const frs=`<h4>החברות של רומי</h4><p class="sub" style="margin:0 0 8px">בוחרים חברה אחת שמצטרפת לקרב עם הכוח המיוחד שלה.</p><div class="frs">`+FR.map(f=>{const has=S.fr.includes(f.id),on=S.buddy===f.id&&has;
+  const frs=`<h4>החברות של רומי</h4><p class="sub" style="margin:0 0 8px">בוחרים חברה אחת שמצטרפת לקרב עם הכוח המיוחד שלה. חבורת האור מצטרפת רק לגיבורה שאוספת כוכבים: מותר לכל היותר 2 שלבים עם 2 כוכבים, וכל השאר עם 3 כוכבים.</p><div class="frs">`+FR.map(f=>{const has=S.fr.includes(f.id),on=S.buddy===f.id&&has;
     const need=f.need[0]==='lv'?'אחרי '+f.need[1]+' שלבים':f.need[0]==='st'?'אחרי '+f.need[1]+' כוכבים':'אחרי '+f.need[1]+' תרגילים בזיכרון';
-    return `<button type="button" class="it${on?' wear':''}" data-fr="${f.id}" ${has?'':'disabled'}>${frSvg(f)}<b>${f.n}</b><small>${!has?'נפתחת '+need:on?'בקרב עכשיו':'להצטרף לקרב'}</small><p>${f.pd}</p></button>`}).join('')+'</div>';
+    const p=prog(),w=weak(),gate=!has&&p[f.need[0]]>=f.need[1]&&!w.ok;
+    return `<button type="button" class="it${on?' wear':''}" data-fr="${f.id}" ${has?'':'disabled'}>${frSvg(f)}<b>${f.n}</b><small>${!has?(gate?'כמעט! צריך עוד כוכבים':'נפתחת '+need):on?'בקרב עכשיו':'להצטרף לקרב'}</small><p>${gate?fixTxt(w,f):f.pd}</p></button>`}).join('')+'</div>'+fixBtns();
   $('shopList').innerHTML=atk+frs+SHOP.map(c=>`<h4>${c.t}</h4><div class="items">`+c.items.map(([id,name,price])=>{
     const own=S.own.includes(id+''),wear=S.look[c.cat]===id,L=Object.assign({},S.look,{[c.cat]:id});
     const pic=c.cat==='bg'?`<div class="sw" style="background:${BGC[id]}"></div>`:romi(L);
     return `<button type="button" class="it${wear?' wear':''}" data-c="${c.cat}" data-id="${id}" ${!own&&price>S.sp?'disabled':''}>${pic}<b>${name}</b><small>${wear?'לבוש עכשיו':own?'ללבוש':'✦ '+price}</small></button>`}).join('')+'</div>').join('');
   if(!$('shopV').classList.contains('on'))show('shopV');
 }
-$('shopList').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b||b.disabled)return;
+$('shopList').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return start(+g.dataset.go);const b=e.target.closest('.it');if(!b||b.disabled)return;
   if(b.dataset.fr){S.buddy=b.dataset.fr;save();const f=FR.find(x=>x.id===S.buddy);sWin();shop(f.n+' מצטרפת לקרב! '+f.pd+'.');return}
   if(b.dataset.att){S.att=b.dataset.att;save();if(S.att==='puff')sBark();shop(S.att==='puff'?'פאף מוכנה לצוד! הב הב!':'קרני האור מוכנות!');return}
   const c=b.dataset.c,id=b.dataset.id,it=SHOP.find(x=>x.cat===c).items.find(x=>x[0]===id);
   let msg='';
-  if(!S.own.includes(id)){if(S.sp<it[2])return;S.sp-=it[2];S.own.push(id);msg='חדש! '+it[1]+' – זה נראה עלייך מהמם, רומי!';sWin()}
-  else msg=it[1]+' – בחירה יפה!';
-  S.look[c]=id;save();shop(msg)});
+  if(!S.own.includes(id)){if(S.sp<it[2])return;askBuy(c,id,it);return}
+  S.look[c]=id;save();shop(it[1]+' – בחירה יפה!')});
+let pend=null;
+function askBuy(c,id,it){pend={c,id,it};const L=Object.assign({},S.look,{[c]:id});
+  $('cbPic').innerHTML=c==='bg'?`<div style="width:120px;height:90px;border-radius:18px;margin:0 auto;background:${BGC[id]}"></div>`:romi(L);
+  $('cbT').textContent='לקנות '+it[1]+'?';$('cbP').textContent='זה עולה '+it[2]+' ניצוצות. יישארו לך '+(S.sp-it[2])+'.';$('cb').classList.add('on')}
+$('cbNo').onclick=()=>{pend=null;$('cb').classList.remove('on')};
+$('cbYes').onclick=()=>{const p=pend;$('cb').classList.remove('on');pend=null;if(!p||S.sp<p.it[2])return;
+  S.sp-=p.it[2];S.own.push(p.id);S.look[p.c]=p.id;save();sWin();shop('חדש! '+p.it[1]+' – זה נראה עלייך מהמם, רומי!')};
 
 /* ---------- album ---------- */
 function album(){

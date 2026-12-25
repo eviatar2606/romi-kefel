@@ -221,7 +221,7 @@ function dash(){
   const lets=AB.map((l,n)=>{const s=gs[l];const c=got[l]?'m':s&&s.w>s.ok?'e':s?'p':'';return `<button type="button" class="lt ${c}" data-snd="L${n+1}" title="${s?s.ok+' נכון, '+s.w+' טעויות':''}">${l}</button>`}).join('');
   const ghard=Object.entries(gs).filter(([l,s])=>s.w>0).sort((x,y)=>(y[1].w-y[1].ok/3)-(x[1].w-x[1].ok/3)).slice(0,6)
     .map(([l,s])=>`<li>האות ${esc(l)} – ${s.w===1?'טעות אחת':esc(s.w)+' טעויות'}, ${esc(s.ok)} נכונות</li>`).join('');
-  $('pcGuy').innerHTML=`<h3><img src="assets/guy.webp" alt="">גיא</h3>`+tiles([[(g.days||[]).length,'ימים ששיחק'],[streak(g.days),'רצף ימים'],[gacc,'נכון בניסיון ראשון'],[Object.keys(got).length+'/22','יצורים שבקעו'],[gst,'כוכבים'],[fmtD(g.last),'שיחק לאחרונה']])
+  $('pcGuy').innerHTML=`<h3><img src="assets/guy.webp" alt="">גיא</h3>`+tiles([[(g.days||[]).length,'ימים ששיחק'],[streak(g.days),'רצף ימים'],[gacc,'נכון בניסיון ראשון'],[Object.keys(got).length+'/22','יצורים שבקעו'],[gst,'כוכבים'],[(g.coins||0)+' 🪙','מטבעות'],[(g.legs||[]).length+'/9','יצורי־על'],[fmtD(g.last),'שיחק לאחרונה']])
     +`<h4>אותיות (זהוב = שולט, ורוד = מתקשה) · לוחצים על אות כדי לשמוע את ההקלטה</h4><div class="lets">${lets}</div><h4>הקלטות · לוחצים כדי לשמוע</h4><div class="wds">${PH.map(([k,t])=>`<button type="button" class="wd" data-snd="${k}">${t}</button>`).join('')}</div><h4>מילים</h4><div class="wds">${WDS.map((w,i)=>`<button type="button" class="wd" data-snd="W${i+1}">${w}</button>`).join('')}</div><h4>אותיות שקשות לו</h4><ol class="hard">${ghard||'<li>עוד אין מספיק נתונים.</li>'}</ol>`+resetBlock('guy','גיא');
   $('vidState').textContent=F.video?'מתנגן בכל פתיחה':'כבוי';$('vidT').textContent=F.video?'לכבות':'להדליק';
 }
