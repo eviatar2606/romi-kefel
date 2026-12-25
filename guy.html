@@ -21,6 +21,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Rubik,"Segoe U
 button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:48px;border-radius:18px}
 button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.shopNote{background:var(--card);border-radius:16px;padding:10px 14px;margin:0 0 12px;font-size:17px;line-height:1.5}.st.gift{color:#c2410c;font-weight:800}
 </style>
 </head>
 <body>
@@ -174,6 +175,7 @@ h3{font-size:26px;margin:26px 0 12px}
 <section class="view" id="shopV">
   <div class="top"><button class="back2" type="button">→ חזרה</button><h2>חנות יצורי־העל</h2></div>
   <div class="shopTop"><p>על כל תשובה נכונה מקבלים מטבעות. כאן קונים יצורי־על שנלחמים לצידך! לוחצים על הרמקול כדי לשמוע אותם.</p><span class="coin"><i></i><b id="coinShop">0</b></span></div>
+  <p class="shopNote" id="shopNote"></p>
   <div class="legs" id="legs"></div>
 </section>
 
@@ -597,11 +599,14 @@ $('col').addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m)
 
 /* ---------- shop ---------- */
 const SPK='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const NEED_L=15;function nLet(){return Object.keys(S.got||{}).length}
+function shopOpen(){return nLet()>=NEED_L}function freeOk(){return !S.freeUsed}
 function shop(){stopAudio();hdr();
+  const n=nLet();$('shopNote').innerHTML=(shopOpen()?'':'🔒 החנות נפתחת כשיש לך '+NEED_L+' יצורי אותיות. יש לך '+n+'. בינתיים אוספים מטבעות!')+(freeOk()?'<br><b>🎁 מתנה: אפשר לבחור יצור־על אחד בחינם, עכשיו!</b>':'');$('shopNote').style.display=$('shopNote').innerHTML?'':'none';
   $('legs').innerHTML=LEG.map(l=>{const own=S.legs.includes(l.id),sel=own&&usingLeg()&&S.legend===l.id;
-    return `<div class="lg${sel?' sel':''}${!own&&S.coins<l.p?' lock':''}"><button type="button" class="hear" data-hear="${l.id}" aria-label="לשמוע">${SPK}</button>
+    return `<div class="lg${sel?' sel':''}${!own&&!freeOk()&&(!shopOpen()||S.coins<l.p)?' lock':''}"><button type="button" class="hear" data-hear="${l.id}" aria-label="לשמוע">${SPK}</button>
     <button type="button" class="pick" data-id="${l.id}">${legSvg(l.id)}</button><b>${l.n}</b>
-    ${own?`<span class="st">${sel?'בקרב איתך עכשיו':'שלך! לוחצים כדי לבחור'}</span>`:`<span class="price"><i></i>${l.p}</span>`}</div>`}).join('');
+    ${own?`<span class="st">${sel?'בקרב איתך עכשיו':'שלך! לוחצים כדי לבחור'}</span>`:freeOk()?`<span class="st gift">🎁 בחינם</span>`:`<span class="price"><i></i>${l.p}</span>`}</div>`}).join('');
   show('shopV')}
 $('legs').addEventListener('click',e=>{
   const h=e.target.closest('[data-hear]');if(h){const l=legOf(h.dataset.hear);roar(l.s);const c=h.parentNode.querySelector('.cr');c.classList.remove('roar');void c.offsetWidth;c.classList.add('roar');return}
@@ -610,11 +615,14 @@ $('legs').addEventListener('click',e=>{
   buyAsk(l)});
 let buying=null;
 function buyAsk(l){buying=l;$('buyPic').innerHTML=legSvg(l.id);
+  if(freeOk()){$('buyT').textContent='לבחור את '+l.n+' בתור המתנה?';$('buyP').textContent='אפשר לבחור רק יצור־על אחד בחינם, ואחר כך אי אפשר להחליף. בטוח שזה '+l.n+'?';$('buyYes').textContent='כן, אותו!';$('buyYes').style.display='';$('buyNo').textContent='אחשוב עוד';$('buy').classList.add('on');roar(l.s,true);return}
+  $('buyYes').textContent='כן, לקנות!';
+  if(!shopOpen()){buying=null;$('buyT').textContent=l.n;$('buyP').textContent='החנות נפתחת כשיש לך '+NEED_L+' יצורי אותיות. יש לך '+nLet()+'. עוד '+(NEED_L-nLet())+' וזה שלך!';$('buyYes').style.display='none';$('buyNo').textContent='הבנתי';$('buy').classList.add('on');roar(l.s,true);return}
   if(S.coins>=l.p){$('buyT').textContent='לקנות את '+l.n+'?';$('buyP').textContent='זה עולה '+l.p+' מטבעות. יישארו לך '+(S.coins-l.p)+'.';$('buyYes').style.display='';$('buyNo').textContent='לא עכשיו'}
   else{buying=null;$('buyT').textContent=l.n;$('buyP').textContent='חסרים לך עוד '+(l.p-S.coins)+' מטבעות. ממשיכים לשחק ואוספים!';$('buyYes').style.display='none';$('buyNo').textContent='הבנתי'}
   $('buy').classList.add('on');roar(l.s,true)}
 $('buyNo').onclick=()=>{buying=null;$('buy').classList.remove('on')};
-$('buyYes').onclick=()=>{const l=buying;if(!l||S.coins<l.p)return;S.coins-=l.p;S.legs.push(l.id);S.legend=l.id;S.useLeg=1;save();buying=null;
+$('buyYes').onclick=()=>{const l=buying;if(!l)return;if(freeOk())S.freeUsed=1;else{if(!shopOpen()||S.coins<l.p)return;S.coins-=l.p}S.legs.push(l.id);S.legend=l.id;S.useLeg=1;save();buying=null;
   $('buyT').textContent=l.n+' הצטרף אליך!';$('buyP').textContent='מעכשיו הוא נלחם לצידך מול הרובוטים.';$('buyYes').style.display='none';$('buyNo').textContent='יש!';
   roar(l.s);confetti();shop()};
 
